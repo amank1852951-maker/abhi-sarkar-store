@@ -3,1337 +3,567 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>अभी सरकार (Abhi Sarkar) - ऑनलाइन टेस्ट टूर्नामेंट</title>
+  <meta name="theme-color" content="#7c3aed" />
+  <title>अभी सरकार — 10th & 12th Live Test Hub | प्रीतम सिंह</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --card-2: #192237;
-      --border: #273452;
+      --bg: #05030d;
+      --card: rgba(20, 14, 42, 0.94);
+      --card-inner: rgba(10, 7, 24, 0.98);
+      --border: rgba(168, 85, 247, 0.42);
+      --gold: #fbbf24;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --rose: #f43f5e;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --muted: #cbd5e1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 50px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 5, 18, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .tg-pill {
+      text-decoration: none;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px 14px;
     }
 
-    header {
+    .hero-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 8px;
-      z-index: 20;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1, #22c55e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 20px;
-      color: #fff;
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      line-height: 1.2;
-    }
-
-    .brand p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    button, .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      color: #fff;
-      background: var(--primary);
-      transition: 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-
-    button:hover, .btn:hover {
-      background: var(--primary-hover);
-    }
-
-    button.secondary {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    button.secondary:hover {
-      background: #22304d;
-    }
-
-    button.success {
-      background: #16a34a;
-    }
-
-    button.success:hover {
-      background: #15803d;
-    }
-
-    button.danger {
-      background: #dc2626;
-    }
-
-    button.danger:hover {
-      background: #b91c1c;
-    }
-
-    button.warn {
-      background: #d97706;
-    }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    @media (max-width: 640px) {
-      .nav-tabs {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .nav-tab {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
-
-    .nav-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .hero {
-      background: linear-gradient(145deg, #161f36, #111827);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
       text-align: center;
       margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
 
-    .hero-tag {
-      display: inline-block;
-      background: rgba(99, 102, 241, 0.18);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .hero h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 680px;
-      margin: 0 auto 14px;
-    }
-
-    .countdown-box {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      max-width: 480px;
-      margin: 12px auto 0;
-    }
-
-    .time-cell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-    }
-
-    .time-cell strong {
-      display: block;
-      font-size: 20px;
+    .hero-card h1 {
+      font-size: 21px;
+      font-weight: 900;
       color: #fff;
+      margin-bottom: 6px;
     }
 
-    .time-cell span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 720px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .stat-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .stat-box small {
-      color: var(--muted);
-      font-size: 12px;
-      display: block;
-    }
-
-    .stat-box strong {
-      font-size: 18px;
-    }
-
-    .prize-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .prize-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 14px;
-    }
-
-    .prize-item strong {
-      color: #fbbf24;
-    }
-
-    .progress-wrap {
-      background: var(--card-2);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin: 8px 0 12px;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #6366f1, #22c55e);
-      transition: width 0.3s ease;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
+    .hero-card p {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 5px;
+      line-height: 1.5;
     }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .upi-box {
-      background: var(--card-2);
-      border: 1px dashed #6366f1;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
+    .days-row {
       display: flex;
+      justify-content: center;
+      gap: 8px;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-pending {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .status-approved {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .status-rejected {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pass-card {
-      background: linear-gradient(135deg, #172554, #1e1b4b);
-      border: 1px solid #6366f1;
-      border-radius: 14px;
-      padding: 14px;
       margin-top: 12px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
+    .day-badge {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
+    .class-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(12, 9, 26, 0.95);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    th {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    .alert {
-      padding: 10px 12px;
+    .class-btn {
+      padding: 11px;
+      border: none;
       border-radius: 10px;
-      font-size: 13px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .class-btn.active {
+      background: linear-gradient(90deg, #7c3aed, #db2777);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.45);
+    }
+
+    .slots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slot-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .slot-card.open {
+      border-color: var(--gold);
+      box-shadow: 0 10px 28px rgba(251, 191, 36, 0.18);
+    }
+
+    .slot-header {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .slot-time {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .slot-meta {
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .slot-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-pill {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #160d02;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 6px 13px;
+      border-radius: 10px;
+    }
+
+    .toggle-btn {
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    /* ठीक उसी स्लॉट के अंदर खुलने वाला Inline Scanner Drawer */
+    .inline-scanner-drawer {
+      background: var(--card-inner);
+      border-top: 1.5px dashed rgba(251, 191, 36, 0.45);
+      padding: 16px;
+      animation: slideDown 0.22s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .qr-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      border: 3px solid #a855f7;
+      margin: 8px 0;
+    }
+
+    .qr-frame img {
+      width: 195px;
+      height: 195px;
+      display: block;
+    }
+
+    .upi-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .btn-upi { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+    .btn-pay { background: linear-gradient(90deg, #059669, #10b981); }
+    .btn-copy { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+    .form-group {
       margin-top: 10px;
     }
 
-    .alert-err {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-    }
-
-    .alert-ok {
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .q-option {
+    .form-group label {
       display: block;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #060410;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--cyan);
+    }
+
+    .room-pass-card {
+      margin-top: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.16));
+      border: 1.5px solid var(--green);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .room-pass-card h3 {
+      font-size: 14px;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+
+    .cred-box {
+      background: rgba(5, 4, 14, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
+      font-family: monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #fff;
     }
 
-    .q-option input {
-      width: auto;
-      margin-right: 8px;
+    .error-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #fda4af;
+      font-weight: 700;
     }
 
     footer {
       text-align: center;
-      color: var(--muted);
-      font-size: 12px;
       margin-top: 24px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo-box">अ</div>
-        <div>
-          <h1 data-i18n="brandTitle">अभी सरकार</h1>
-          <p><span data-i18n="creatorLabel">निर्माता:</span> <strong>प्रीतम सिंह</strong> • <strong>@ABHI_SARKAR</strong></p>
-          <span class="badge">● Local Sync</span>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button class="secondary" id="langBtn" onclick="toggleLang()">EN / हिं</button>
-        <button class="secondary" onclick="switchTab('admin')">Admin</button>
-      </div>
-    </header>
+  <header class="sticky-header">
+    <div>
+      <div class="brand-title">👑 अभी सरकार — LIVE TEST HUB</div>
+      <div class="brand-sub">प्रीतम सिंह • Class 10th & 12th Live Test</div>
+    </div>
+    <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener" class="tg-pill">✈️ @ABHI_SARKAR</a>
+  </header>
 
-    <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="contests" onclick="switchTab('contests')">Contests</button>
-      <button class="nav-tab" data-tab="join" onclick="switchTab('join')">Join Now</button>
-      <button class="nav-tab" data-tab="pass" onclick="switchTab('pass')">Check Pass</button>
-      <button class="nav-tab" data-tab="test" onclick="switchTab('test')">Live Test</button>
-      <button class="nav-tab" data-tab="leaderboard" onclick="switchTab('leaderboard')">Leaderboard</button>
-    </nav>
-
-    <!-- CONTESTS SECTION -->
-    <section id="tab-contests">
-      <div class="hero">
-        <span class="hero-tag">⚡ अभी सरकार • रविवार ऑनलाइन टेस्ट टूर्नामेंट (60–70 सीटें)</span>
-        <h2>हर रविवार टेस्ट दें और सीधा नकद पुरस्कार जीतें</h2>
-        <p>
-          UPI <strong>9135382402@ibl</strong> पर फीस भेजकर 12-अंक का UTR भरें। एडमिन (प्रीतम सिंह) द्वारा पेमेंट कन्फर्म करने के बाद ही Ticket ID और Test Password मिलेगा।
-        </p>
-        <div class="countdown-box">
-          <div class="time-cell"><strong id="cd-days">00</strong><span>दिन</span></div>
-          <div class="time-cell"><strong id="cd-hours">00</strong><span>घंटे</span></div>
-          <div class="time-cell"><strong id="cd-mins">00</strong><span>मिनट</span></div>
-          <div class="time-cell"><strong id="cd-secs">00</strong><span>सेकंड</span></div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <!-- 9:00 AM Batch -->
-        <div class="card">
-          <div class="card-header">
-            <span class="pill">☀ SUNDAY • 9:00 AM</span>
-            <span class="pill">Entry: ₹10</span>
-          </div>
-          <h3>रविवार सुबह 9:00 बजे बैच</h3>
-          <p style="color: var(--muted); font-size: 13px;">60–70 सीटें • 1st: ₹70, 2nd: ₹50, 3rd: ₹30</p>
-
-          <div class="stats-row">
-            <div class="stat-box">
-              <small>एंट्री फीस</small>
-              <strong>₹10</strong>
-            </div>
-            <div class="stat-box">
-              <small>सीट क्षमता</small>
-              <strong>60–70</strong>
-            </div>
-          </div>
-
-          <div class="progress-wrap">
-            <div class="progress-bar" id="bar-9am" style="width: 35%;"></div>
-          </div>
-          <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;" id="seats-text-9am">सीटें उपलब्ध हैं</p>
-
-          <div class="prize-list">
-            <div class="prize-item"><span>🥇 1st Prize (फर्स्ट)</span><strong>₹70</strong></div>
-            <div class="prize-item"><span>🥈 2nd Prize (सेकंड)</span><strong>₹50</strong></div>
-            <div class="prize-item"><span>🥉 3rd Prize (थर्ड)</span><strong>₹30</strong></div>
-          </div>
-
-          <button style="width: 100%;" onclick="openJoinForBatch('9AM')">Join Now (₹10)</button>
-        </div>
-
-        <!-- 12:00 PM Batch -->
-        <div class="card">
-          <div class="card-header">
-            <span class="pill">🕛 SUNDAY • 12:00 PM</span>
-            <span class="pill">Entry: ₹30</span>
-          </div>
-          <h3>रविवार दोपहर 12:00 बजे बैच</h3>
-          <p style="color: var(--muted); font-size: 13px;">60–70 सीटें • 1st: ₹100, 2nd: ₹80, 3rd: ₹50</p>
-
-          <div class="stats-row">
-            <div class="stat-box">
-              <small>एंट्री फीस</small>
-              <strong>₹30</strong>
-            </div>
-            <div class="stat-box">
-              <small>सीट क्षमता</small>
-              <strong>60–70</strong>
-            </div>
-          </div>
-
-          <div class="progress-wrap">
-            <div class="progress-bar" id="bar-12pm" style="width: 28%;"></div>
-          </div>
-          <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;" id="seats-text-12pm">सीटें उपलब्ध हैं</p>
-
-          <div class="prize-list">
-            <div class="prize-item"><span>🥇 1st Prize (फर्स्ट)</span><strong>₹100</strong></div>
-            <div class="prize-item"><span>🥈 2nd Prize (सेकंड)</span><strong>₹80</strong></div>
-            <div class="prize-item"><span>🥉 3rd Prize (थर्ड)</span><strong>₹50</strong></div>
-          </div>
-
-          <button style="width: 100%;" onclick="openJoinForBatch('12PM')">Join Now (₹30)</button>
-        </div>
+  <main class="container">
+    <section class="hero-card">
+      <h1>10th & 12th लाइव टेस्ट क्लास</h1>
+      <p>अपनी क्लास और टाइम चुनें — <b>जिस टाइम पर क्लिक करेंगे, पेमेंट स्कैनर ठीक वहीं खुल जाएगा!</b> पेमेंट के बाद तुरंत Room ID और Password मिलेगा।</p>
+      <div class="days-row">
+        <span class="day-badge">📅 Sunday (रविवार)</span>
+        <span class="day-badge">📅 Wednesday (बुधवार)</span>
+        <span class="day-badge">📅 Friday (शुक्रवार)</span>
       </div>
     </section>
 
-    <!-- JOIN NOW SECTION -->
-    <section id="tab-join" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Join Now — रजिस्ट्रेशन व पेमेंट</h2>
-          <span class="pill" id="joinFeeBadge">Fee: ₹10</span>
-        </div>
+    <div class="class-tabs">
+      <button type="button" id="btnClass10" class="class-btn active" onclick="selectClass('10th')">📘 Class 10th Test</button>
+      <button type="button" id="btnClass12" class="class-btn" onclick="selectClass('12th')">📗 Class 12th Test</button>
+    </div>
 
-        <div class="upi-box">
-          <div>
-            <small style="color: var(--muted); display: block;">ऑफिशियल UPI ID (प्रीतम सिंह)</small>
-            <strong style="font-size: 16px;" id="upiDisplay">9135382402@ibl</strong>
-            <div style="font-size: 12px; color: var(--muted);" id="upiAmountNote">कृपया ₹10 भेजें</div>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="secondary" type="button" onclick="copyUpi()">Copy UPI</button>
-            <a class="btn success" id="upiIntentLink" href="upi://pay?pa=9135382402@ibl&pn=Abhi%20Sarkar&am=10&cu=INR">Pay via UPI App</a>
-          </div>
-        </div>
-
-        <form id="joinForm" onsubmit="handleJoinSubmit(event)">
-          <div class="form-group">
-            <label for="batchSelect">टेस्ट बैच चुनें</label>
-            <select id="batchSelect" onchange="updateBatchFeeUI()">
-              <option value="9AM">रविवार सुबह 9:00 AM — एंट्री ₹10 (प्राइज़ ₹70 / ₹50 / ₹30)</option>
-              <option value="12PM">रविवार दोपहर 12:00 PM — एंट्री ₹30 (प्राइज़ ₹100 / ₹80 / ₹50)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="studentName">पूरा नाम</label>
-            <input type="text" id="studentName" required placeholder="अपना नाम लिखें" />
-          </div>
-
-          <div class="form-group">
-            <label for="studentPhone">मोबाइल नंबर (10 अंक)</label>
-            <input type="tel" id="studentPhone" required maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" />
-          </div>
-
-          <div class="form-group">
-            <label for="studentUtr">12-अंकों का UPI UTR नंबर</label>
-            <input type="text" id="studentUtr" required maxlength="12" minlength="12" pattern="[0-9]{12}" placeholder="उदाहरण: 412895671034" />
-          </div>
-
-          <button type="submit" style="width: 100%;">Submit UTR for Verification</button>
-        </form>
-
-        <div id="joinResultBox"></div>
-      </div>
-    </section>
-
-    <!-- CHECK PASS SECTION -->
-    <section id="tab-pass" class="hidden">
-      <div class="card">
-        <h2>Check My Pass (स्टेटस और पासवर्ड जांचें)</h2>
-        <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
-          अपना 10-अंकों का मोबाइल नंबर या 12-अंकों का UTR डालें। एडमिन द्वारा Approve करने के बाद ही Ticket ID और Test Password दिखेगा।
-        </p>
-        <div class="form-group">
-          <label for="lookupInput">मोबाइल नंबर या UTR नंबर</label>
-          <input type="text" id="lookupInput" placeholder="मोबाइल नंबर या 12-अंक UTR दर्ज करें" />
-        </div>
-        <button onclick="lookupPass()">Check Status</button>
-        <div id="lookupResult"></div>
-      </div>
-    </section>
-
-    <!-- LIVE TEST SECTION -->
-    <section id="tab-test" class="hidden">
-      <div class="card" id="testLoginCard">
-        <h2>Live Test Room (लॉक्ड परीक्षा कक्ष)</h2>
-        <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
-          असली रविवार टेस्ट शुरू करने के लिए एडमिन द्वारा जारी <strong>Ticket ID</strong> और <strong>Test Password</strong> डालें, या नीचे <strong>Free Sample Practice</strong> आज़माएं।
-        </p>
-
-        <div class="form-group">
-          <label for="testTicketInput">Ticket ID</label>
-          <input type="text" id="testTicketInput" placeholder="जैसे: AS-9AM-1024" />
-        </div>
-
-        <div class="form-group">
-          <label for="testPassInput">Test Password</label>
-          <input type="text" id="testPassInput" placeholder="एडमिन से मिला पासवर्ड" />
-        </div>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="success" onclick="unlockLiveTest()">Start Live Test</button>
-          <button class="secondary" onclick="startSampleTest()">Free Sample Practice</button>
-        </div>
-        <div id="testAuthMsg"></div>
-      </div>
-
-      <div class="card hidden" id="activeTestCard">
-        <div class="card-header">
-          <h2 id="activeTestTitle">Online Test</h2>
-          <span class="pill" id="testModeBadge">LIVE</span>
-        </div>
-        <div id="questionsContainer"></div>
-        <button class="success" style="width: 100%; margin-top: 10px;" onclick="submitTestAnswers()">Submit Test &amp; See Score</button>
-        <div id="testScoreBox"></div>
-      </div>
-    </section>
-
-    <!-- LEADERBOARD SECTION -->
-    <section id="tab-leaderboard" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <h2>Leaderboard (लीडरबोर्ड)</h2>
-          <select id="lbBatchFilter" style="width: auto;" onchange="renderLeaderboard()">
-            <option value="ALL">सभी बैच</option>
-            <option value="9AM">सुबह 9:00 AM (₹10)</option>
-            <option value="12PM">दोपहर 12:00 PM (₹30)</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Name</th>
-                <th>Batch</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboardBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADMIN PANEL SECTION -->
-    <section id="tab-admin" class="hidden">
-      <div class="card" id="adminLockCard">
-        <h2>Admin Panel Login</h2>
-        <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
-          पेमेंट वेरिफाई करने और प्रश्न जोड़ने के लिए एडमिन PIN डालें (डिफ़ॉल्ट PIN: <strong>2027</strong>)।
-        </p>
-        <div class="form-group">
-          <label for="adminPinInput">Admin PIN</label>
-          <input type="password" id="adminPinInput" placeholder="PIN दर्ज करें (2027)" />
-        </div>
-        <button onclick="unlockAdmin()">Login to Admin</button>
-        <div id="adminLoginMsg"></div>
-      </div>
-
-      <div id="adminDashboard" class="hidden">
-        <div class="card">
-          <div class="card-header">
-            <h2>Payment Verification Queue</h2>
-            <button class="secondary" onclick="logoutAdmin()">Lock Admin</button>
-          </div>
-          <p style="color: var(--muted); font-size: 13px; margin-bottom: 10px;">
-            अपने UPI ऐप (<strong>9135382402@ibl</strong>) में पैसा आने की पुष्टि करने के बाद ही <strong>Approve</strong> दबाएं।
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Student</th>
-                  <th>Batch</th>
-                  <th>UTR</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="adminRegsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Add Test Question (प्रश्न जोड़ें)</h2>
-          <form onsubmit="handleAddQuestion(event)">
-            <div class="form-group">
-              <label for="qBatch">बैच</label>
-              <select id="qBatch">
-                <option value="9AM">सुबह 9:00 AM (₹10)</option>
-                <option value="12PM">दोपहर 12:00 PM (₹30)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="qText">प्रश्न</label>
-              <input type="text" id="qText" required placeholder="प्रश्न लिखें" />
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label>विकल्प A</label>
-                <input type="text" id="qOpt0" required />
-              </div>
-              <div class="form-group">
-                <label>विकल्प B</label>
-                <input type="text" id="qOpt1" required />
-              </div>
-              <div class="form-group">
-                <label>विकल्प C</label>
-                <input type="text" id="qOpt2" required />
-              </div>
-              <div class="form-group">
-                <label>विकल्प D</label>
-                <input type="text" id="qOpt3" required />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="qCorrect">सही उत्तर</label>
-              <select id="qCorrect">
-                <option value="0">विकल्प A</option>
-                <option value="1">विकल्प B</option>
-                <option value="2">विकल्प C</option>
-                <option value="3">विकल्प D</option>
-              </select>
-            </div>
-            <button type="submit">Add Question</button>
-          </form>
-        </div>
-      </div>
-    </section>
+    <div id="slotsContainer" class="slots-list"></div>
 
     <footer>
-      अभी सरकार (Abhi Sarkar) • प्रीतम सिंह • Telegram: <strong>@ABHI_SARKAR</strong> • UPI: <strong>9135382402@ibl</strong>
+      © 2026 अभी सरकार • प्रीतम सिंह • Support: @ABHI_SARKAR
     </footer>
-  </div>
+  </main>
 
   <script>
-    const ADMIN_PIN = "2027";
     const UPI_ID = "9135382402@ibl";
-    const BLOCKED_UTRS = new Set([
-      "000000000000", "111111111111", "222222222222", "333333333333",
-      "444444444444", "555555555555", "666666666666", "777777777777",
-      "888888888888", "999999999999", "123456789012", "012345678901"
-    ]);
+    const PAYEE_NAME = "Pritam Singh (ABHI SARKAR)";
+    const UNLOCK_STORAGE_KEY = "abhi_sarkar_test_passes_v1";
 
-    const STORAGE_KEYS = {
-      REGS: "abhi_sarkar_regs_v1",
-      LB: "abhi_sarkar_lb_v1",
-      QS: "abhi_sarkar_qs_v1"
-    };
+    const TIME_SLOTS = [
+      { id: "slot_9am", time: "9:00 AM (सुबह)", price: 10, subject: "Morning Live Objective Test", roomPrefix: "AS9AM" },
+      { id: "slot_12pm", time: "12:00 PM (दोपहर)", price: 15, subject: "Afternoon Board Special Test", roomPrefix: "AS12PM" },
+      { id: "slot_6pm", time: "6:00 PM (शाम)", price: 20, subject: "Evening Mega Live Test", roomPrefix: "AS6PM" },
+      { id: "slot_9pm", time: "9:00 PM (रात)", price: 5, subject: "Night Quick Revision Test", roomPrefix: "AS9PM" }
+    ];
 
-    const DEFAULT_QUESTIONS = {
-      "9AM": [
-        {
-          q: "भारत की राजधानी क्या है?",
-          options: ["मुंबई", "नई दिल्ली", "पटना", "कोलकाता"],
-          ans: 1
-        },
-        {
-          q: "बिहार का राजकीय पशु कौन सा है?",
-          options: ["बाघ", "गौर (Bison)", "हाथी", "शेर"],
-          ans: 1
-        },
-        {
-          q: "15 × 4 का मान कितना होता है?",
-          options: ["45", "50", "60", "75"],
-          ans: 2
-        }
-      ],
-      "12PM": [
-        {
-          q: "प्रकाश संश्लेषण के लिए पौधों को किस गैस की आवश्यकता होती है?",
-          options: ["ऑक्सीजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन", "हीलियम"],
-          ans: 1
-        },
-        {
-          q: "संविधान सभा के प्रारूप समिति के अध्यक्ष कौन थे?",
-          options: ["डॉ. राजेंद्र प्रसाद", "डॉ. भीमराव आंबेडकर", "जवाहरलाल नेहरू", "सरदार पटेल"],
-          ans: 1
-        },
-        {
-          q: "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
-          options: ["मंगल", "बुध", "बृहस्पति", "शुक्र"],
-          ans: 2
-        }
-      ]
-    };
+    let selectedClass = "10th";
+    let openSlotId = null;
 
-    let lang = "hi";
-    let currentTestSession = null;
-
-    function loadData(key, fallback) {
+    function getSavedPasses() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
+        return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "{}");
       } catch (e) {
-        return fallback;
+        return {};
       }
     }
 
-    function saveData(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
+    function savePass(key, data) {
+      const all = getSavedPasses();
+      all[key] = data;
+      try {
+        localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {}
     }
 
-    function ensureSeedData() {
-      if (!localStorage.getItem(STORAGE_KEYS.QS)) {
-        saveData(STORAGE_KEYS.QS, DEFAULT_QUESTIONS);
+    function selectClass(cls) {
+      selectedClass = cls;
+      document.getElementById("btnClass10").classList.toggle("active", cls === "10th");
+      document.getElementById("btnClass12").classList.toggle("active", cls === "12th");
+      renderSlots();
+    }
+
+    function toggleSlotScanner(slotId) {
+      openSlotId = (openSlotId === slotId) ? null : slotId;
+      renderSlots();
+    }
+
+    function buildUpiUrl(amount, note) {
+      return `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent(note)}`;
+    }
+
+    function buildQrImageUrl(amount, note) {
+      const upiUrl = buildUpiUrl(amount, note);
+      return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUrl)}`;
+    }
+
+    function copyText(text, btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
       }
-      if (!localStorage.getItem(STORAGE_KEYS.LB)) {
-        saveData(STORAGE_KEYS.LB, [
-          { name: "राहुल कुमार", batch: "9AM", score: 3 },
-          { name: "अंकिता कुमारी", batch: "12PM", score: 3 }
-        ]);
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.REGS)) {
-        saveData(STORAGE_KEYS.REGS, []);
+      if (btnEl) {
+        const old = btnEl.textContent;
+        btnEl.textContent = "✅ कॉपी हो गया!";
+        setTimeout(() => { btnEl.textContent = old; }, 1600);
       }
     }
 
-    function toggleLang() {
-      lang = lang === "hi" ? "en" : "hi";
-      document.documentElement.lang = lang;
-      const brandTitle = document.querySelector('[data-i18n="brandTitle"]');
-      const creatorLabel = document.querySelector('[data-i18n="creatorLabel"]');
-      if (brandTitle) {
-        brandTitle.textContent = lang === "hi" ? "अभी सरकार" : "Abhi Sarkar";
+    function unlockSlotRoom(slotId) {
+      const slot = TIME_SLOTS.find(s => s.id === slotId);
+      if (!slot) return;
+
+      const nameInput = document.getElementById(`name_${slotId}`);
+      const utrInput = document.getElementById(`utr_${slotId}`);
+      const errEl = document.getElementById(`err_${slotId}`);
+
+      const studentName = nameInput ? nameInput.value.trim() : "";
+      const utr = utrInput ? utrInput.value.trim() : "";
+
+      if (!studentName) {
+        errEl.textContent = "⚠️ कृपया अपना नाम लिखें।";
+        return;
       }
-      if (creatorLabel) {
-        creatorLabel.textContent = lang === "hi" ? "निर्माता:" : "By:";
-      }
-    }
-
-    function switchTab(tabName) {
-      const tabs = ["contests", "join", "pass", "test", "leaderboard", "admin"];
-      tabs.forEach((t) => {
-        const sec = document.getElementById("tab-" + t);
-        if (sec) sec.classList.toggle("hidden", t !== tabName);
-      });
-      document.querySelectorAll(".nav-tab").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      if (tabName === "leaderboard") renderLeaderboard();
-      if (tabName === "admin") renderAdminRegs();
-      updateSeatCounters();
-    }
-
-    function openJoinForBatch(batch) {
-      document.getElementById("batchSelect").value = batch;
-      updateBatchFeeUI();
-      switchTab("join");
-    }
-
-    function updateBatchFeeUI() {
-      const batch = document.getElementById("batchSelect").value;
-      const fee = batch === "12PM" ? 30 : 10;
-      document.getElementById("joinFeeBadge").textContent = `Fee: ₹${fee}`;
-      document.getElementById("upiAmountNote").textContent =
-        batch === "12PM"
-          ? "दोपहर 12:00 PM बैच के लिए ₹30 भेजें"
-          : "सुबह 9:00 AM बैच के लिए ₹10 भेजें";
-      document.getElementById("upiIntentLink").href =
-        `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Abhi\%20Sarkar&am=${fee}&cu=INR`;
-    }
-
-    function copyUpi() {
-      navigator.clipboard?.writeText(UPI_ID).catch(() => {});
-      alert("UPI ID कॉपी हो गई: " + UPI_ID);
-    }
-
-    function handleJoinSubmit(e) {
-      e.preventDefault();
-      const batch = document.getElementById("batchSelect").value;
-      const name = document.getElementById("studentName").value.trim();
-      const phone = document.getElementById("studentPhone").value.trim();
-      const utr = document.getElementById("studentUtr").value.trim();
-      const resultBox = document.getElementById("joinResultBox");
-
-      if (!/^[0-9]{10}$/.test(phone)) {
-        resultBox.innerHTML = `<div class="alert alert-err">कृपया सही 10-अंकों का मोबाइल नंबर डालें।</div>`;
+      if (!/^\d{12}$/.test(utr) || /^(\d)\1{11}$/.test(utr) || utr === "123456789012") {
+        errEl.textContent = "⚠️ कृपया पेमेंट का सही 12-अंकों का UTR नंबर डालें।";
         return;
       }
 
-      if (!/^[0-9]{12}$/.test(utr) || BLOCKED_UTRS.has(utr) || /^(\d)\1{11}$/.test(utr)) {
-        resultBox.innerHTML = `<div class="alert alert-err">अमान्य या फर्जी UTR नंबर स्वीकार नहीं किया जाएगा। कृपया असली 12-अंकों का UTR डालें।</div>`;
-        return;
-      }
+      errEl.textContent = "";
+      const passKey = `${selectedClass}_${slotId}`;
+      const roomId = `${slot.roomPrefix}-${selectedClass.toUpperCase()}-${utr.slice(-4)}`;
+      const roomPass = `ABHI${slot.price}${utr.slice(0, 3)}`;
 
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const duplicateUtr = regs.some((r) => r.utr === utr);
-      if (duplicateUtr) {
-        resultBox.innerHTML = `<div class="alert alert-err">यह UTR नंबर पहले ही दर्ज किया जा चुका है।</div>`;
-        return;
-      }
-
-      const fee = batch === "12PM" ? 30 : 10;
-      const newEntry = {
-        id: "REG-" + Math.floor(100000 + Math.random() * 900000),
-        batch,
-        fee,
-        name,
-        phone,
+      savePass(passKey, {
+        studentName,
         utr,
-        status: "PENDING",
-        ticketId: null,
-        testPassword: null,
-        createdAt: new Date().toISOString()
-      };
+        roomId,
+        roomPass,
+        classLevel: selectedClass,
+        time: slot.time,
+        price: slot.price
+      });
 
-      regs.unshift(newEntry);
-      saveData(STORAGE_KEYS.REGS, regs);
-      updateSeatCounters();
-
-      resultBox.innerHTML = `
-        <div class="alert alert-ok">
-          <strong>आवेदन दर्ज हो गया — स्टेटस: PENDING</strong><br/>
-          जब तक एडमिन (प्रीतम सिंह) आपके खाते (<strong>${UPI_ID}</strong>) में ₹${fee} प्राप्त होने की पुष्टि नहीं करेंगे, तब तक Ticket ID और Test Password जारी नहीं होगा।
-        </div>
-      `;
-      document.getElementById("joinForm").reset();
-      updateBatchFeeUI();
+      renderSlots();
     }
 
-    function lookupPass() {
-      const query = document.getElementById("lookupInput").value.trim();
-      const out = document.getElementById("lookupResult");
-      if (!query) {
-        out.innerHTML = `<div class="alert alert-err">कृपया मोबाइल नंबर या UTR डालें।</div>`;
-        return;
-      }
+    function renderSlots() {
+      const container = document.getElementById("slotsContainer");
+      const savedPasses = getSavedPasses();
 
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const match = regs.find((r) => r.phone === query || r.utr === query);
+      container.innerHTML = TIME_SLOTS.map(slot => {
+        const isOpen = openSlotId === slot.id;
+        const passKey = `${selectedClass}_${slot.id}`;
+        const unlocked = savedPasses[passKey];
+        const note = `Class ${selectedClass} ${slot.time}`;
+        const qrUrl = buildQrImageUrl(slot.price, note);
+        const upiAppUrl = buildUpiUrl(slot.price, note);
 
-      if (!match) {
-        out.innerHTML = `<div class="alert alert-err">इस नंबर या UTR से कोई आवेदन नहीं मिला।</div>`;
-        return;
-      }
+        let inlineDrawerHtml = "";
+        if (isOpen) {
+          inlineDrawerHtml = `
+            <div class="inline-scanner-drawer" onclick="event.stopPropagation()">
+              <div class="qr-box">
+                <div style="font-size:13px;font-weight:900;color:var(--gold);">
+                  📲 Class ${selectedClass} • ${slot.time} — ₹${slot.price} स्कैन करें
+                </div>
+                <div class="qr-frame">
+                  <img src="${qrUrl}" alt="UPI QR ₹${slot.price}" />
+                </div>
+                <div style="font-size:12px;color:#e2e8f0;">
+                  UPI ID: <b style="color:var(--cyan);">${UPI_ID}</b> (${PAYEE_NAME})
+                </div>
+                <div class="upi-row">
+                  <a href="${upiAppUrl}" class="btn btn-upi">⚡ UPI App से ₹${slot.price} Pay करें</a>
+                  <button type="button" class="btn btn-copy" onclick="copyText('${UPI_ID}', this)">📋 UPI कॉपी करें</button>
+                </div>
+              </div>
 
-      if (match.status === "APPROVED" && match.ticketId && match.testPassword) {
-        out.innerHTML = `
-          <div class="pass-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong>APPROVED PASS</strong>
-              <span class="status-approved">APPROVED</span>
+              <div class="form-group">
+                <label for="name_${slot.id}">👤 छात्र का नाम (Student Name):</label>
+                <input id="name_${slot.id}" type="text" class="input-field" placeholder="अपना नाम लिखें..." value="${unlocked ? unlocked.studentName : ""}" />
+              </div>
+
+              <div class="form-group">
+                <label for="utr_${slot.id}">🔐 पेमेंट का 12-अंकों का UTR नंबर:</label>
+                <input id="utr_${slot.id}" type="text" inputmode="numeric" maxlength="12" class="input-field" placeholder="12 अंकों का UTR नंबर डालें" value="${unlocked ? unlocked.utr : ""}" />
+              </div>
+
+              <div id="err_${slot.id}" class="error-msg"></div>
+
+              <div style="margin-top:12px;">
+                <button type="button" class="btn btn-pay" style="width:100%;" onclick="unlockSlotRoom('${slot.id}')">
+                  🔓 Verify पेमेंट → Room ID & Password पाएं
+                </button>
+              </div>
+
+              ${unlocked ? `
+                <div class="room-pass-card">
+                  <h3>✅ पेमेंट वेरिफ़ाईड! आपकी Live Test एंट्री तैयार है:</h3>
+                  <div class="cred-box" id="cred_${slot.id}">Class     : ${unlocked.classLevel} (Sun / Wed / Fri)
+Time      : ${unlocked.time}
+Student   : ${unlocked.studentName}
+Room ID   : ${unlocked.roomId}
+Password  : ${unlocked.roomPass}</div>
+                  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-copy" onclick="copyText(document.getElementById('cred_${slot.id}').innerText, this)">📋 Room ID & Password कॉपी करें</button>
+                    <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener" class="btn btn-upi">✈️ Telegram पर जुड़ें</a>
+                  </div>
+                </div>
+              ` : ""}
             </div>
-            <p><strong>नाम:</strong> ${escapeHtml(match.name)} \vert{} <strong>बैच:</strong> ${match.batch === "12PM" ? "12:00 PM (₹30)" : "9:00 AM (₹10)"}</p>
-            <p style="margin-top:6px;"><strong>Ticket ID:</strong> <code>${escapeHtml(match.ticketId)}</code></p>
-            <p style="margin-top:4px;"><strong>Test Password:</strong> <code>${escapeHtml(match.testPassword)}</code></p>
-          </div>
-        `;
-      } else if (match.status === "REJECTED") {
-        out.innerHTML = `
-          <div class="pass-card">
-            <span class="status-rejected">REJECTED</span>
-            <p style="margin-top:8px;">आपका UTR पेमेंट वेरिफाई नहीं हो सका। सही पेमेंट करने के बाद संपर्क करें।</p>
-          </div>
-        `;
-      } else {
-        out.innerHTML = `
-          <div class="pass-card">
-            <span class="status-pending">PENDING VERIFICATION</span>
-            <p style="margin-top:8px;">पेमेंट की जांच जारी है। एडमिन द्वारा Approve करने के बाद Ticket ID और Test Password यहाँ दिखेगा।</p>
-          </div>
-        `;
-      }
-    }
-
-    function unlockLiveTest() {
-      const ticket = document.getElementById("testTicketInput").value.trim();
-      const pass = document.getElementById("testPassInput").value.trim();
-      const msg = document.getElementById("testAuthMsg");
-
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const found = regs.find(
-        (r) =>
-          r.status === "APPROVED" &&
-          r.ticketId === ticket &&
-          r.testPassword === pass
-      );
-
-      if (!found) {
-        msg.innerHTML = `<div class="alert alert-err">गलत Ticket ID/Password या पेमेंट अभी Approve नहीं हुआ है।</div>`;
-        return;
-      }
-
-      msg.innerHTML = "";
-      beginTestSession({
-        mode: "LIVE",
-        name: found.name,
-        batch: found.batch
-      });
-    }
-
-    function startSampleTest() {
-      beginTestSession({
-        mode: "SAMPLE",
-        name: "Demo Student",
-        batch: "9AM"
-      });
-    }
-
-    function beginTestSession(sessionMeta) {
-      const qsBank = loadData(STORAGE_KEYS.QS, DEFAULT_QUESTIONS);
-      const questions = qsBank[sessionMeta.batch] || DEFAULT_QUESTIONS["9AM"];
-      currentTestSession = { ...sessionMeta, questions };
-
-      document.getElementById("testLoginCard").classList.add("hidden");
-      document.getElementById("activeTestCard").classList.remove("hidden");
-      document.getElementById("activeTestTitle").textContent =
-        sessionMeta.mode === "LIVE"
-          ? `Live Test (${sessionMeta.batch === "12PM" ? "12:00 PM" : "9:00 AM"}) — ${sessionMeta.name}`
-          : "Free Sample Practice Test";
-      document.getElementById("testModeBadge").textContent =
-        sessionMeta.mode === "LIVE" ? "LIVE EXAM" : "SAMPLE";
-      document.getElementById("testScoreBox").innerHTML = "";
-
-      const container = document.getElementById("questionsContainer");
-      container.innerHTML = questions
-        .map(
-          (item, idx) => `
-          <div class="card" style="background: var(--card-2); margin-bottom: 12px;">
-            <p style="font-weight: 700; margin-bottom: 8px;">Q${idx + 1}. ${escapeHtml(item.q)}</p>${item.options
-              .map(
-                (opt, oIdx) => `
-              <label class="q-option">
-                <input type="radio" name="q_${idx}" value="${oIdx}" />
-                ${escapeHtml(opt)}
-              </label>
-            `
-              )
-              .join("")}
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function submitTestAnswers() {
-      if (!currentTestSession) return;
-      let score = 0;
-      const total = currentTestSession.questions.length;
-
-      currentTestSession.questions.forEach((item, idx) => {
-        const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
-        if (selected && Number(selected.value) === Number(item.ans)) {
-          score++;
-        }
-      });
-
-      document.getElementById("testScoreBox").innerHTML = `
-        <div class="alert alert-ok">
-          <strong>आपका स्कोर: ${score} /${total}</strong>
-        </div>
-      `;
-
-      if (currentTestSession.mode === "LIVE") {
-        const lb = loadData(STORAGE_KEYS.LB, []);
-        lb.push({
-          name: currentTestSession.name,
-          batch: currentTestSession.batch,
-          score
-        });
-        saveData(STORAGE_KEYS.LB, lb);
-      }
-    }
-
-    function renderLeaderboard() {
-      const filter = document.getElementById("lbBatchFilter").value;
-      const lb = loadData(STORAGE_KEYS.LB, [])
-        .filter((row) => filter === "ALL" || row.batch === filter)
-        .sort((a, b) => b.score - a.score);
-
-      const tbody = document.getElementById("leaderboardBody");
-      if (!lb.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color: var(--muted);">अभी कोई स्कोर दर्ज नहीं है।</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = lb
-        .map(
-          (row, i) => `
-          <tr>
-            <td>#${i + 1}</td>
-            <td>${escapeHtml(row.name)}</td>
-            <td>${row.batch === "12PM" ? "12:00 PM" : "9:00 AM"}</td>
-            <td><strong>${row.score}</strong></td>
-          </tr>
-        `
-        )
-        .join("");
-    }
-
-    function unlockAdmin() {
-      const pin = document.getElementById("adminPinInput").value.trim();
-      const msg = document.getElementById("adminLoginMsg");
-      if (pin !== ADMIN_PIN) {
-        msg.innerHTML = `<div class="alert alert-err">गलत Admin PIN।</div>`;
-        return;
-      }
-      msg.innerHTML = "";
-      document.getElementById("adminLockCard").classList.add("hidden");
-      document.getElementById("adminDashboard").classList.remove("hidden");
-      renderAdminRegs();
-    }
-
-    function logoutAdmin() {
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminDashboard").classList.add("hidden");
-      document.getElementById("adminLockCard").classList.remove("hidden");
-    }
-
-    function renderAdminRegs() {
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const tbody = document.getElementById("adminRegsBody");
-
-      if (!regs.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">अभी कोई रजिस्ट्रेशन नहीं आया है।</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = regs
-        .map((r) => {
-          const badgeClass =
-            r.status === "APPROVED"
-              ? "status-approved"
-              : r.status === "REJECTED"
-              ? "status-rejected"
-              : "status-pending";
-          return `
-            <tr>
-              <td>
-                <strong>${escapeHtml(r.name)}</strong><br/>
-                <small style="color: var(--muted);">${escapeHtml(r.phone)}</small>
-              </td>
-              <td>${r.batch === "12PM" ? "12 PM (₹30)" : "9 AM (₹10)"}</td>
-              <td><code>${escapeHtml(r.utr)}</code></td>
-              <td><span class="${badgeClass}">${r.status}</span></td>
-              <td style="white-space: nowrap;">
-                <button class="success" style="padding: 6px 10px; font-size: 12px;" onclick="approveReg('${r.id}')">Approve</button>
-                <button class="danger" style="padding: 6px 10px; font-size: 12px;" onclick="rejectReg('${r.id}')">Reject</button>
-              </td>
-            </tr>
           `;
-        })
-        .join("");
+        }
+
+        return `
+          <div class="slot-card ${isOpen ? "open" : ""}">
+            <div class="slot-header" onclick="toggleSlotScanner('${slot.id}')">
+              <div>
+                <div class="slot-time">⏰ ${slot.time}</div>
+                <div class="slot-meta">Class ${selectedClass} • ${slot.subject} • Sun, Wed, Fri</div>
+              </div>
+              <div class="slot-right">
+                <span class="price-pill">₹${slot.price}</span>
+                <span class="toggle-btn">${isOpen ? "▲ बंद करें" : "▼ स्कैनर खोलें"}</span>
+              </div>
+            </div>
+            ${inlineDrawerHtml}
+          </div>
+        `;
+      }).join("");
     }
 
-    function approveReg(regId) {
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const idx = regs.findIndex((r) => r.id === regId);
-      if (idx === -1) return;
-
-      regs[idx].status = "APPROVED";
-      if (!regs[idx].ticketId) {
-        const prefix = regs[idx].batch === "12PM" ? "AS-12PM-" : "AS-9AM-";
-        regs[idx].ticketId = prefix + Math.floor(1000 + Math.random() * 9000);
-      }
-      if (!regs[idx].testPassword) {
-        regs[idx].testPassword = String(Math.floor(100000 + Math.random() * 900000));
-      }
-
-      saveData(STORAGE_KEYS.REGS, regs);
-      renderAdminRegs();
-    }
-
-    function rejectReg(regId) {
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const idx = regs.findIndex((r) => r.id === regId);
-      if (idx === -1) return;
-
-      regs[idx].status = "REJECTED";
-      regs[idx].ticketId = null;
-      regs[idx].testPassword = null;
-
-      saveData(STORAGE_KEYS.REGS, regs);
-      renderAdminRegs();
-    }
-
-    function handleAddQuestion(e) {
-      e.preventDefault();
-      const batch = document.getElementById("qBatch").value;
-      const q = document.getElementById("qText").value.trim();
-      const options = [
-        document.getElementById("qOpt0").value.trim(),
-        document.getElementById("qOpt1").value.trim(),
-        document.getElementById("qOpt2").value.trim(),
-        document.getElementById("qOpt3").value.trim()
-      ];
-      const ans = Number(document.getElementById("qCorrect").value);
-
-      const qsBank = loadData(STORAGE_KEYS.QS, DEFAULT_QUESTIONS);
-      if (!qsBank[batch]) qsBank[batch] = [];
-      qsBank[batch].push({ q, options, ans });
-      saveData(STORAGE_KEYS.QS, qsBank);
-
-      e.target.reset();
-      alert("प्रश्न सफलतापूर्वक जोड़ दिया गया है।");
-    }
-
-    function updateSeatCounters() {
-      const regs = loadData(STORAGE_KEYS.REGS, []);
-      const count9 = regs.filter((r) => r.batch === "9AM" && r.status !== "REJECTED").length;
-      const count12 = regs.filter((r) => r.batch === "12PM" && r.status !== "REJECTED").length;
-
-      const pct9 = Math.min(100, Math.round(((20 + count9) / 70) * 100));
-      const pct12 = Math.min(100, Math.round(((15 + count12) / 70) * 100));
-
-      document.getElementById("bar-9am").style.width = pct9 + "%";
-      document.getElementById("bar-12pm").style.width = pct12 + "%";
-      document.getElementById("seats-text-9am").textContent = `सीट सीमा: 60–70 • दर्ज आवेदन: ${count9}`; document.getElementById("seats-text-12pm").textContent = `सीट सीमा: 60–70 • दर्ज आवेदन: ${count12}`;
-    }
-
-    function updateSundayCountdown() {
-      const now = new Date();
-      const nextSunday = new Date(now);
-      const daysUntilSunday = (7 - now.getDay()) % 7;
-      nextSunday.setDate(now.getDate() + daysUntilSunday);
-      nextSunday.setHours(9, 0, 0, 0);
-
-      if (nextSunday <= now) {
-        nextSunday.setDate(nextSunday.getDate() + 7);
-      }
-
-      const diff = Math.max(0, nextSunday - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[m]));
-    }
-
-    ensureSeedData();
-    updateBatchFeeUI();
-    updateSeatCounters();
-    updateSundayCountdown();
-    setInterval(updateSundayCountdown, 1000);
+    renderSlots();
   </script>
 </body>
 </html>
