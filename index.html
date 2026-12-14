@@ -1,2110 +1,1339 @@
-```html
 <!DOCTYPE html>
-<html lang="hi" class="dark">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>अभी सरकार (Abhi Sarkar) — Sunday Online Test &amp; Quiz App</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Hind', 'Inter', 'sans-serif'],
-                        display: ['Inter', 'Hind', 'sans-serif']
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        body {
-            background-color: #050811;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.14);
-        }
-        .title-gradient {
-            background: linear-gradient(125deg, #818cf8 0%, #c084fc 48%, #fbbf24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .card-glow-indigo {
-            box-shadow: 0 14px 36px -12px rgba(99, 102, 241, 0.34);
-        }
-        .card-glow-amber {
-            box-shadow: 0 14px 36px -12px rgba(245, 158, 11, 0.32);
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अभी सरकार (Abhi Sarkar) - ऑनलाइन टेस्ट टूर्नामेंट</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #192237;
+      --border: #273452;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    button:hover, .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    button.secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background: #22304d;
+    }
+
+    button.success {
+      background: #16a34a;
+    }
+
+    button.success:hover {
+      background: #15803d;
+    }
+
+    button.danger {
+      background: #dc2626;
+    }
+
+    button.danger:hover {
+      background: #b91c1c;
+    }
+
+    button.warn {
+      background: #d97706;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 640px) {
+      .nav-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .nav-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #161f36, #111827);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 480px;
+      margin: 12px auto 0;
+    }
+
+    .time-cell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+
+    .time-cell strong {
+      display: block;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .time-cell span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .stat-box small {
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+    }
+
+    .stat-box strong {
+      font-size: 18px;
+    }
+
+    .prize-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .prize-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    .prize-item strong {
+      color: #fbbf24;
+    }
+
+    .progress-wrap {
+      background: var(--card-2);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #22c55e);
+      transition: width 0.3s ease;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .upi-box {
+      background: var(--card-2);
+      border: 1px dashed #6366f1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-approved {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-rejected {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pass-card {
+      background: linear-gradient(135deg, #172554, #1e1b4b);
+      border: 1px solid #6366f1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .alert-err {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .alert-ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .q-option {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .q-option input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
-
-    <!-- Toast Notification -->
-    <div id="toast-box" class="fixed bottom-5 right-4 sm:right-6 z-[120] hidden max-w-xs sm:max-w-sm bg-slate-900 border border-indigo-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
-        <i id="toast-icon" class="fa-solid fa-circle-info text-indigo-400 text-lg shrink-0"></i>
-        <span id="toast-msg" class="text-xs sm:text-sm font-semibold leading-snug"></span>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- 1. BRAND HEADER & NAVIGATION TABS                         -->
-    <!-- ========================================================= -->
-    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
-        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
-            <!-- Brand Title + Creator + Telegram -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-amber-500 flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-indigo-600/30 shrink-0">
-                    अ
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 sm:gap-2">
-                        <h1 class="text-base sm:text-xl font-extrabold text-white truncate">
-                            अभी सरकार <span class="text-xs font-semibold text-indigo-300 hidden sm:inline">/ Abhi Sarkar</span>
-                        </h1>
-                        <span id="sync-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 shrink-0">
-                            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="sync-label">Ready</span>
-                        </span>
-                    </div>
-                    <p class="text-[11px] text-slate-400 truncate mt-0.5">
-                        <span data-i18n="creatorPrefix">निर्माता:</span> <strong class="text-amber-400 font-bold">प्रीतम सिंह</strong> •
-                        <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">@ABHI_SARKAR</a>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Right Controls: Language Toggle & Mobile APK Guide -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" onclick="toggleLanguage()" id="lang-btn" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 text-xs font-extrabold transition cursor-pointer">
-                    EN / हिं
-                </button>
-                <button type="button" onclick="openMobileGuideModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
-                    <span class="hidden sm:inline" data-i18n="mobileGuideBtn">Mobile &amp; APK Guide</span>
-                    <span class="sm:hidden">APK</span>
-                </button>
-            </div>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-box">अ</div>
+        <div>
+          <h1 data-i18n="brandTitle">अभी सरकार</h1>
+          <p><span data-i18n="creatorLabel">निर्माता:</span> <strong>प्रीतम सिंह</strong> • <strong>@ABHI_SARKAR</strong></p>
+          <span class="badge">● Local Sync</span>
         </div>
-
-        <!-- Quick Navigation Tabs (Contests, Join Now, Check Pass, Live Test, Leaderboard) -->
-        <nav class="max-w-5xl mx-auto px-2 sm:px-5 pb-2.5">
-            <div class="grid grid-cols-5 gap-1 sm:gap-2 bg-slate-900/95 p-1.5 rounded-2xl border border-slate-800">
-                <button type="button" id="tab-btn-contests" onclick="switchTab('contests')" class="py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-extrabold bg-indigo-600 text-white shadow transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span class="truncate" data-i18n="tabContests">Contests</span>
-                </button>
-                <button type="button" id="tab-btn-join" onclick="switchTab('join')" class="py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
-                    <i class="fa-solid fa-user-plus"></i>
-                    <span class="truncate" data-i18n="tabJoinNow">Join Now</span>
-                </button>
-                <button type="button" id="tab-btn-pass" onclick="switchTab('pass')" class="py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
-                    <i class="fa-solid fa-id-card"></i>
-                    <span class="truncate" data-i18n="tabCheckPass">Check Pass</span>
-                </button>
-                <button type="button" id="tab-btn-test" onclick="switchTab('test')" class="py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
-                    <i class="fa-solid fa-laptop-code"></i>
-                    <span class="truncate" data-i18n="tabLiveTest">Live Test</span>
-                </button>
-                <button type="button" id="tab-btn-leaderboard" onclick="switchTab('leaderboard')" class="py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
-                    <i class="fa-solid fa-ranking-star"></i>
-                    <span class="truncate" data-i18n="tabLeaderboard">Leaderboard</span>
-                </button>
-            </div>
-        </nav>
+      </div>
+      <div class="top-actions">
+        <button class="secondary" id="langBtn" onclick="toggleLang()">EN / हिं</button>
+        <button class="secondary" onclick="switchTab('admin')">Admin</button>
+      </div>
     </header>
 
-    <!-- Main Body -->
-    <main class="flex-grow">
-        <!-- Hero Banner -->
-        <section class="relative pt-6 pb-4 px-4 overflow-hidden">
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[200px] bg-indigo-600/20 blur-[110px] rounded-full pointer-events-none"></div>
-            <div class="max-w-4xl mx-auto text-center relative z-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-950/90 border border-indigo-500/35 text-indigo-300 text-xs font-bold mb-2.5">
-                    <i class="fa-solid fa-bolt text-amber-400"></i>
-                    <span data-i18n="heroPill">अभी सरकार • रविवार ऑनलाइन टेस्ट टूर्नामेंट (60–70 सीटें)</span>
-                </div>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2">
-                    <span data-i18n="heroHeadingA">हर रविवार टेस्ट दें और</span>
-                    <span class="title-gradient" data-i18n="heroHeadingB">सीधा नकद पुरस्कार जीतें</span>
-                </h2>
-                <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto mb-4 leading-relaxed" data-i18n="heroSubtext">
-                    UPI 9135382402@ibl पर फीस भेजकर 12-अंक का UTR भरें। एडमिन (प्रीतम सिंह) द्वारा पेमेंट कन्फर्म करने के बाद ही Ticket ID और Test Password मिलेगा।
-                </p>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="contests" onclick="switchTab('contests')">Contests</button>
+      <button class="nav-tab" data-tab="join" onclick="switchTab('join')">Join Now</button>
+      <button class="nav-tab" data-tab="pass" onclick="switchTab('pass')">Check Pass</button>
+      <button class="nav-tab" data-tab="test" onclick="switchTab('test')">Live Test</button>
+      <button class="nav-tab" data-tab="leaderboard" onclick="switchTab('leaderboard')">Leaderboard</button>
+    </nav>
 
-                <!-- Next Sunday Countdown -->
-                <div class="max-w-sm mx-auto glass-panel rounded-2xl p-3 border border-indigo-500/30">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="countdownHeading">
-                        अगले रविवार (9:00 AM) तक शेष समय
-                    </p>
-                    <div class="grid grid-cols-4 gap-2 text-center">
-                        <div class="bg-slate-900/95 rounded-xl py-1.5 border border-slate-800">
-                            <span id="cd-d" class="block text-base sm:text-lg font-extrabold text-white font-display">00</span>
-                            <span class="text-[10px] text-slate-400" data-i18n="lblDays">दिन</span>
-                        </div>
-                        <div class="bg-slate-900/95 rounded-xl py-1.5 border border-slate-800">
-                            <span id="cd-h" class="block text-base sm:text-lg font-extrabold text-indigo-400 font-display">00</span>
-                            <span class="text-[10px] text-slate-400" data-i18n="lblHours">घंटे</span>
-                        </div>
-                        <div class="bg-slate-900/95 rounded-xl py-1.5 border border-slate-800">
-                            <span id="cd-m" class="block text-base sm:text-lg font-extrabold text-purple-400 font-display">00</span>
-                            <span class="text-[10px] text-slate-400" data-i18n="lblMins">मिनट</span>
-                        </div>
-                        <div class="bg-slate-900/95 rounded-xl py-1.5 border border-slate-800">
-                            <span id="cd-s" class="block text-base sm:text-lg font-extrabold text-amber-400 font-display">00</span>
-                            <span class="text-[10px] text-slate-400" data-i18n="lblSecs">सेकंड</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 1: TWO SUNDAY CONTEST CARDS (9:00 AM ₹10 & 12:00 PM ₹30) -->
-        <!-- ========================================================= -->
-        <section id="view-contests" class="py-3 px-4 max-w-5xl mx-auto space-y-5">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                <!-- Batch 1: Sunday 9:00 AM (Entry ₹10) -->
-                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-indigo-500/40 card-glow-indigo flex flex-col justify-between transition hover:-translate-y-0.5">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-extrabold">
-                                <i class="fa-solid fa-sun text-amber-400 mr-1"></i>SUNDAY • 9:00 AM
-                            </span>
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-extrabold">
-                                Entry: ₹10
-                            </span>
-                        </div>
-
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1" data-i18n="batch9Title">
-                            रविवार सुबह 9:00 बजे बैच
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-400 mb-4" data-i18n="batch9Desc">
-                            हर रविवार सुबह 9:00 AM • 60–70 सीटें • 1st: ₹70, 2nd: ₹50, 3rd: ₹30
-                        </p>
-
-                        <div class="grid grid-cols-2 gap-3 mb-4">
-                            <div class="bg-slate-900/95 rounded-2xl p-3 border border-slate-800">
-                                <span class="text-[11px] text-slate-400 block" data-i18n="lblEntryFee">एंट्री फीस</span>
-                                <span class="text-2xl font-extrabold text-emerald-400 font-display">₹10</span>
-                            </div>
-                            <div class="bg-slate-900/95 rounded-2xl p-3 border border-slate-800">
-                                <span class="text-[11px] text-slate-400 block" data-i18n="lblSeats">सीट क्षमता</span>
-                                <span class="text-2xl font-extrabold text-indigo-300 font-display">60–70</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950/85 rounded-2xl p-3.5 border border-slate-800/90 mb-4 space-y-2">
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="lblPrizes">
-                                विनर प्राइस (Winner Prizes)
-                            </p>
-                            <div class="flex items-center justify-between bg-amber-500/15 px-3 py-2 rounded-xl border border-amber-500/30">
-                                <span class="text-xs sm:text-sm font-bold text-amber-200">🥇 1st Prize (फर्स्ट)</span>
-                                <span class="text-base sm:text-lg font-extrabold text-amber-400 font-display">₹70</span>
-                            </div>
-                            <div class="flex items-center justify-between bg-slate-800/60 px-3 py-2 rounded-xl border border-slate-700/60">
-                                <span class="text-xs sm:text-sm font-bold text-slate-200">🥈 2nd Prize (सेकंड)</span>
-                                <span class="text-base sm:text-lg font-extrabold text-slate-200 font-display">₹50</span>
-                            </div>
-                            <div class="flex items-center justify-between bg-orange-950/40 px-3 py-2 rounded-xl border border-orange-700/35">
-                                <span class="text-xs sm:text-sm font-bold text-orange-200">🥉 3rd Prize (थर्ड)</span>
-                                <span class="text-base sm:text-lg font-extrabold text-orange-400 font-display">₹30</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="mb-3.5">
-                            <div class="flex justify-between text-xs font-semibold mb-1">
-                                <span class="text-slate-300" data-i18n="lblSeatProgress">सीट प्रगति (60–70 Seats)</span>
-                                <span id="seat-count-9AM" class="text-indigo-400 font-bold">0 / 70 Seats</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
-                                <div id="seat-bar-9AM" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                        <button type="button" onclick="selectBatchAndOpenJoin('9AM', false)" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                            <span data-i18n="join9Btn">Join Now — रविवार 9:00 AM (₹10)</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Batch 2: Sunday 12:00 PM (Entry ₹30) -->
-                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-amber-500/40 card-glow-amber flex flex-col justify-between transition hover:-translate-y-0.5">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
-                                <i class="fa-solid fa-fire text-orange-400 mr-1"></i>SUNDAY • 12:00 PM
-                            </span>
-                            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
-                                Entry: ₹30
-                            </span>
-                        </div>
-
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1" data-i18n="batch12Title">
-                            रविवार दोपहर 12:00 बजे बैच
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-400 mb-4" data-i18n="batch12Desc">
-                            हर रविवार दोपहर 12:00 PM • 60–70 सीटें • 1st: ₹100, 2nd: ₹80, 3rd: ₹50
-                        </p>
-
-                        <div class="grid grid-cols-2 gap-3 mb-4">
-                            <div class="bg-slate-900/95 rounded-2xl p-3 border border-slate-800">
-                                <span class="text-[11px] text-slate-400 block" data-i18n="lblEntryFee">एंट्री फीस</span>
-                                <span class="text-2xl font-extrabold text-amber-400 font-display">₹30</span>
-                            </div>
-                            <div class="bg-slate-900/95 rounded-2xl p-3 border border-slate-800">
-                                <span class="text-[11px] text-slate-400 block" data-i18n="lblSeats">सीट क्षमता</span>
-                                <span class="text-2xl font-extrabold text-amber-300 font-display">60–70</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950/85 rounded-2xl p-3.5 border border-slate-800/90 mb-4 space-y-2">
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="lblPrizes">
-                                विनर प्राइस (Winner Prizes)
-                            </p>
-                            <div class="flex items-center justify-between bg-amber-500/20 px-3 py-2 rounded-xl border border-amber-500/40">
-                                <span class="text-xs sm:text-sm font-bold text-amber-200">🥇 1st Prize (फर्स्ट)</span>
-                                <span class="text-base sm:text-lg font-extrabold text-amber-400 font-display">₹100</span>
-                            </div>
-                            <div class="flex items-center justify-between bg-slate-800/60 px-3 py-2 rounded-xl border border-slate-700/60">
-                                <span class="text-xs sm:text-sm font-bold text-slate-200">🥈 2nd Prize (सेकंड)</span>
-                                <span class="text-base sm:text-lg font-extrabold text-slate-200 font-display">₹80</span>
-                            </div>
-                            <div class="flex items-center justify-between bg-orange-950/40 px-3 py-2 rounded-xl border border-orange-700/35">
-                                <span class="text-xs sm:text-sm font-bold text-orange-200">🥉 3rd Prize (थर्ड)</span>
-                                <span class="text-base sm:text-lg font-extrabold text-orange-400 font-display">₹50</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="mb-3.5">
-                            <div class="flex justify-between text-xs font-semibold mb-1">
-                                <span class="text-slate-300" data-i18n="lblSeatProgress">सीट प्रगति (60–70 Seats)</span>
-                                <span id="seat-count-12PM" class="text-amber-400 font-bold">0 / 70 Seats</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
-                                <div id="seat-bar-12PM" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                        <button type="button" onclick="selectBatchAndOpenJoin('12PM', false)" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                            <span data-i18n="join12Btn">Join Now — रविवार 12:00 PM (₹30)</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 2: JOIN NOW REGISTRATION SECTION (INLINE + MODAL)     -->
-        <!-- ========================================================= -->
-        <section id="view-join" class="hidden py-3 px-4 max-w-3xl mx-auto">
-            <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-indigo-500/40 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">REGISTRATION &amp; PAYMENT</span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="joinSectionTitle">
-                            ज्वाइन नाउ — रजिस्ट्रेशन व पेमेंट
-                        </h3>
-                    </div>
-                    <button type="button" onclick="openJoinModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/40 text-xs font-extrabold transition cursor-pointer">
-                        <i class="fa-solid fa-up-right-from-square mr-1"></i>
-                        <span data-i18n="openPopupBtn">पॉपअप में खोलें</span>
-                    </button>
-                </div>
-
-                <!-- Anti-Fake-UTR Notice -->
-                <div class="bg-rose-950/65 border border-rose-500/45 rounded-2xl p-3.5 flex items-start gap-2.5">
-                    <i class="fa-solid fa-shield-halved text-rose-400 text-base mt-0.5 shrink-0"></i>
-                    <p class="text-xs text-rose-100 leading-relaxed" data-i18n="antiFakeUtrNote">
-                        सख्त नियम: UTR बिल्कुल 12 अंकों का होना चाहिए। 000000000000..999999999999, 123456789012 या डुप्लीकेट UTR स्वीकार नहीं होगा। सबमिट करने पर स्टेटस PENDING रहेगा—बिना एडमिन Approve के Ticket ID या Password नहीं मिलेगा।
-                    </p>
-                </div>
-
-                <!-- Dynamic Registration Container Mounted Here or Inside Modal -->
-                <div id="join-form-host"></div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 3: CHECK MY PASS TAB                                  -->
-        <!-- ========================================================= -->
-        <section id="view-pass" class="hidden py-3 px-4 max-w-3xl mx-auto">
-            <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-amber-500/35 space-y-5">
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">PASS STATUS LOOKUP</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="checkPassHeading">
-                        अपना पास स्टेटस चेक करें (Check My Pass)
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="checkPassSub">
-                        अपना 10-अंक मोबाइल नंबर या 12-अंक UTR डालें। Approve होने के बाद ही Ticket ID और Test Password दिखेगा।
-                    </p>
-                </div>
-
-                <form onsubmit="handlePassLookupSubmit(event)" class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" id="pass-lookup-input" required placeholder="10-Digit Mobile or 12-Digit UTR..." class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
-                    <button type="submit" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span data-i18n="btnCheckPass">स्टेटस देखें</span>
-                    </button>
-                </form>
-
-                <div id="pass-lookup-results" class="hidden space-y-3.5"></div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 4: LIVE TEST ROOM & FREE SAMPLE DEMO                  -->
-        <!-- ========================================================= -->
-        <section id="view-test" class="hidden py-3 px-4 max-w-3xl mx-auto">
-            <!-- Gate & Free Sample Card -->
-            <div id="test-gate-panel" class="glass-panel rounded-3xl p-5 sm:p-7 border border-indigo-500/40 space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">LIVE TOURNAMENT &amp; DEMO</span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="liveTestHeading">
-                            लाइव टेस्ट रूम व फ्री डेमो
-                        </h3>
-                    </div>
-                    <button type="button" onclick="startFreeSampleTest()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold transition self-start sm:self-auto cursor-pointer">
-                        <i class="fa-solid fa-play mr-1"></i>
-                        <span data-i18n="btnFreeSample">फ्री सैंपल टेस्ट शुरू करें (4 Qs)</span>
-                    </button>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="liveTestDesc">
-                    असली संडे बैच (9:00 AM या 12:00 PM) का टेस्ट खोलने के लिए बैच चुनें और Approved Ticket ID व Test Password दर्ज करें।
-                </p>
-
-                <form onsubmit="handleUnlockTournamentTest(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="lblSelectBatch">बैच चुनें (Select Batch) *</label>
-                        <select id="test-batch-select" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm font-bold focus:outline-none focus:border-indigo-500">
-                            <option value="9AM">Sunday 9:00 AM Batch (Entry ₹10)</option>
-                            <option value="12PM">Sunday 12:00 PM Batch (Entry ₹30)</option>
-                        </select>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Approved Ticket ID *</label>
-                            <input type="text" id="test-ticket-input" required placeholder="e.g. AS-9AM-5412" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono uppercase text-sm focus:outline-none focus:border-indigo-500" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Test Password *</label>
-                            <input type="text" id="test-password-input" required placeholder="6-Character Password" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono uppercase text-sm focus:outline-none focus:border-indigo-500" />
-                        </div>
-                    </div>
-
-                    <div id="test-gate-error" class="hidden bg-rose-950/90 border border-rose-500/60 text-rose-200 text-xs font-bold px-4 py-3 rounded-xl"></div>
-
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-lock-open"></i>
-                        <span data-i18n="btnUnlockTest">पास वेरिफाई करें व टेस्ट शुरू करें</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Active Test Runner -->
-            <div id="test-runner-panel" class="hidden glass-panel rounded-3xl p-5 sm:p-7 border border-emerald-500/40 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
-                    <div>
-                        <span id="runner-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">FREE DEMO</span>
-                        <h4 id="runner-candidate-title" class="text-base sm:text-lg font-extrabold text-white">Candidate</h4>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <div class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono font-extrabold text-sm">
-                            <i class="fa-regular fa-clock mr-1"></i><span id="runner-clock">02:00</span>
-                        </div>
-                        <button type="button" onclick="closeTestRunner()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
-                            Exit
-                        </button>
-                    </div>
-                </div>
-
-                <div id="runner-q-box" class="space-y-4">
-                    <div class="flex justify-between text-xs text-slate-400 font-semibold">
-                        <span id="runner-q-counter">Question 1 / 4</span>
-                        <span>+4 Marks / Correct Answer</span>
-                    </div>
-                    <h5 id="runner-q-prompt" class="text-base sm:text-lg font-bold text-white leading-snug"></h5>
-                    <div id="runner-q-options" class="space-y-2.5"></div>
-                    <div class="flex items-center justify-between pt-2">
-                        <button type="button" id="runner-btn-prev" onclick="stepQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold disabled:opacity-40 cursor-pointer" disabled>
-                            <i class="fa-solid fa-arrow-left mr-1"></i> Prev
-                        </button>
-                        <button type="button" id="runner-btn-next" onclick="stepQuestion(1)" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition cursor-pointer">
-                            Next <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="runner-summary-box" class="hidden text-center py-4 space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-3xl flex items-center justify-center mx-auto">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <div>
-                        <h4 id="runner-summary-title" class="text-xl font-extrabold text-white">Test Completed</h4>
-                        <p id="runner-summary-score" class="text-lg font-extrabold text-emerald-400 mt-1"></p>
-                        <p id="runner-summary-sub" class="text-xs text-slate-400 mt-1"></p>
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-3 pt-2">
-                        <button type="button" onclick="closeTestRunner(); switchTab('leaderboard');" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
-                            View Leaderboard
-                        </button>
-                        <button type="button" onclick="closeTestRunner()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer">
-                            Back to Test Gate
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 5: LIVE LEADERBOARD                                   -->
-        <!-- ========================================================= -->
-        <section id="view-leaderboard" class="hidden py-3 px-4 max-w-3xl mx-auto">
-            <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-amber-500/35 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">RANKINGS &amp; WINNERS</span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="leaderboardHeading">
-                            लाइव लीडरबोर्ड (Live Leaderboard)
-                        </h3>
-                    </div>
-                    <select id="leaderboard-batch-filter" onchange="renderLeaderboard()" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
-                        <option value="ALL">All Batches (सभी)</option>
-                        <option value="9AM">Sunday 9:00 AM (₹10)</option>
-                        <option value="12PM">Sunday 12:00 PM (₹30)</option>
-                    </select>
-                </div>
-                <div id="leaderboard-list" class="space-y-2.5"></div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ========================================================= -->
-    <!-- FOOTER WITH ADMIN LOGIN (PIN: 2027) & TELEGRAM            -->
-    <!-- ========================================================= -->
-    <footer class="border-t border-slate-800/90 bg-slate-950/95 py-6 px-4 mt-10">
-        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <p class="text-sm font-extrabold text-white">अभी सरकार (Abhi Sarkar) — Sunday Online Test Platform</p>
-                <p class="text-xs text-slate-400 mt-0.5">
-                    Creator: <strong class="text-amber-400">प्रीतम सिंह</strong> • UPI: <span class="font-mono text-slate-300">9135382402@ibl</span> • Telegram:
-                    <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">@ABHI_SARKAR</a>
-                </p>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" onclick="openMobileGuideModal()" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition cursor-pointer">
-                    <i class="fa-solid fa-mobile-screen-button mr-1"></i>APK Guide
-                </button>
-                <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-xs font-bold transition">
-                    <i class="fa-brands fa-telegram mr-1"></i>@ABHI_SARKAR
-                </a>
-                <button type="button" onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 text-xs font-extrabold transition cursor-pointer">
-                    <i class="fa-solid fa-user-shield mr-1"></i>Admin Login
-                </button>
-            </div>
+    <!-- CONTESTS SECTION -->
+    <section id="tab-contests">
+      <div class="hero">
+        <span class="hero-tag">⚡ अभी सरकार • रविवार ऑनलाइन टेस्ट टूर्नामेंट (60–70 सीटें)</span>
+        <h2>हर रविवार टेस्ट दें और सीधा नकद पुरस्कार जीतें</h2>
+        <p>
+          UPI <strong>9135382402@ibl</strong> पर फीस भेजकर 12-अंक का UTR भरें। एडमिन (प्रीतम सिंह) द्वारा पेमेंट कन्फर्म करने के बाद ही Ticket ID और Test Password मिलेगा।
+        </p>
+        <div class="countdown-box">
+          <div class="time-cell"><strong id="cd-days">00</strong><span>दिन</span></div>
+          <div class="time-cell"><strong id="cd-hours">00</strong><span>घंटे</span></div>
+          <div class="time-cell"><strong id="cd-mins">00</strong><span>मिनट</span></div>
+          <div class="time-cell"><strong id="cd-secs">00</strong><span>सेकंड</span></div>
         </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 9:00 AM Batch -->
+        <div class="card">
+          <div class="card-header">
+            <span class="pill">☀ SUNDAY • 9:00 AM</span>
+            <span class="pill">Entry: ₹10</span>
+          </div>
+          <h3>रविवार सुबह 9:00 बजे बैच</h3>
+          <p style="color: var(--muted); font-size: 13px;">60–70 सीटें • 1st: ₹70, 2nd: ₹50, 3rd: ₹30</p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <small>एंट्री फीस</small>
+              <strong>₹10</strong>
+            </div>
+            <div class="stat-box">
+              <small>सीट क्षमता</small>
+              <strong>60–70</strong>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar" id="bar-9am" style="width: 35%;"></div>
+          </div>
+          <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;" id="seats-text-9am">सीटें उपलब्ध हैं</p>
+
+          <div class="prize-list">
+            <div class="prize-item"><span>🥇 1st Prize (फर्स्ट)</span><strong>₹70</strong></div>
+            <div class="prize-item"><span>🥈 2nd Prize (सेकंड)</span><strong>₹50</strong></div>
+            <div class="prize-item"><span>🥉 3rd Prize (थर्ड)</span><strong>₹30</strong></div>
+          </div>
+
+          <button style="width: 100%;" onclick="openJoinForBatch('9AM')">Join Now (₹10)</button>
+        </div>
+
+        <!-- 12:00 PM Batch -->
+        <div class="card">
+          <div class="card-header">
+            <span class="pill">🕛 SUNDAY • 12:00 PM</span>
+            <span class="pill">Entry: ₹30</span>
+          </div>
+          <h3>रविवार दोपहर 12:00 बजे बैच</h3>
+          <p style="color: var(--muted); font-size: 13px;">60–70 सीटें • 1st: ₹100, 2nd: ₹80, 3rd: ₹50</p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <small>एंट्री फीस</small>
+              <strong>₹30</strong>
+            </div>
+            <div class="stat-box">
+              <small>सीट क्षमता</small>
+              <strong>60–70</strong>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar" id="bar-12pm" style="width: 28%;"></div>
+          </div>
+          <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;" id="seats-text-12pm">सीटें उपलब्ध हैं</p>
+
+          <div class="prize-list">
+            <div class="prize-item"><span>🥇 1st Prize (फर्स्ट)</span><strong>₹100</strong></div>
+            <div class="prize-item"><span>🥈 2nd Prize (सेकंड)</span><strong>₹80</strong></div>
+            <div class="prize-item"><span>🥉 3rd Prize (थर्ड)</span><strong>₹50</strong></div>
+          </div>
+
+          <button style="width: 100%;" onclick="openJoinForBatch('12PM')">Join Now (₹30)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN NOW SECTION -->
+    <section id="tab-join" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Join Now — रजिस्ट्रेशन व पेमेंट</h2>
+          <span class="pill" id="joinFeeBadge">Fee: ₹10</span>
+        </div>
+
+        <div class="upi-box">
+          <div>
+            <small style="color: var(--muted); display: block;">ऑफिशियल UPI ID (प्रीतम सिंह)</small>
+            <strong style="font-size: 16px;" id="upiDisplay">9135382402@ibl</strong>
+            <div style="font-size: 12px; color: var(--muted);" id="upiAmountNote">कृपया ₹10 भेजें</div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="secondary" type="button" onclick="copyUpi()">Copy UPI</button>
+            <a class="btn success" id="upiIntentLink" href="upi://pay?pa=9135382402@ibl&pn=Abhi%20Sarkar&am=10&cu=INR">Pay via UPI App</a>
+          </div>
+        </div>
+
+        <form id="joinForm" onsubmit="handleJoinSubmit(event)">
+          <div class="form-group">
+            <label for="batchSelect">टेस्ट बैच चुनें</label>
+            <select id="batchSelect" onchange="updateBatchFeeUI()">
+              <option value="9AM">रविवार सुबह 9:00 AM — एंट्री ₹10 (प्राइज़ ₹70 / ₹50 / ₹30)</option>
+              <option value="12PM">रविवार दोपहर 12:00 PM — एंट्री ₹30 (प्राइज़ ₹100 / ₹80 / ₹50)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="studentName">पूरा नाम</label>
+            <input type="text" id="studentName" required placeholder="अपना नाम लिखें" />
+          </div>
+
+          <div class="form-group">
+            <label for="studentPhone">मोबाइल नंबर (10 अंक)</label>
+            <input type="tel" id="studentPhone" required maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" />
+          </div>
+
+          <div class="form-group">
+            <label for="studentUtr">12-अंकों का UPI UTR नंबर</label>
+            <input type="text" id="studentUtr" required maxlength="12" minlength="12" pattern="[0-9]{12}" placeholder="उदाहरण: 412895671034" />
+          </div>
+
+          <button type="submit" style="width: 100%;">Submit UTR for Verification</button>
+        </form>
+
+        <div id="joinResultBox"></div>
+      </div>
+    </section>
+
+    <!-- CHECK PASS SECTION -->
+    <section id="tab-pass" class="hidden">
+      <div class="card">
+        <h2>Check My Pass (स्टेटस और पासवर्ड जांचें)</h2>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
+          अपना 10-अंकों का मोबाइल नंबर या 12-अंकों का UTR डालें। एडमिन द्वारा Approve करने के बाद ही Ticket ID और Test Password दिखेगा।
+        </p>
+        <div class="form-group">
+          <label for="lookupInput">मोबाइल नंबर या UTR नंबर</label>
+          <input type="text" id="lookupInput" placeholder="मोबाइल नंबर या 12-अंक UTR दर्ज करें" />
+        </div>
+        <button onclick="lookupPass()">Check Status</button>
+        <div id="lookupResult"></div>
+      </div>
+    </section>
+
+    <!-- LIVE TEST SECTION -->
+    <section id="tab-test" class="hidden">
+      <div class="card" id="testLoginCard">
+        <h2>Live Test Room (लॉक्ड परीक्षा कक्ष)</h2>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
+          असली रविवार टेस्ट शुरू करने के लिए एडमिन द्वारा जारी <strong>Ticket ID</strong> और <strong>Test Password</strong> डालें, या नीचे <strong>Free Sample Practice</strong> आज़माएं।
+        </p>
+
+        <div class="form-group">
+          <label for="testTicketInput">Ticket ID</label>
+          <input type="text" id="testTicketInput" placeholder="जैसे: AS-9AM-1024" />
+        </div>
+
+        <div class="form-group">
+          <label for="testPassInput">Test Password</label>
+          <input type="text" id="testPassInput" placeholder="एडमिन से मिला पासवर्ड" />
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="success" onclick="unlockLiveTest()">Start Live Test</button>
+          <button class="secondary" onclick="startSampleTest()">Free Sample Practice</button>
+        </div>
+        <div id="testAuthMsg"></div>
+      </div>
+
+      <div class="card hidden" id="activeTestCard">
+        <div class="card-header">
+          <h2 id="activeTestTitle">Online Test</h2>
+          <span class="pill" id="testModeBadge">LIVE</span>
+        </div>
+        <div id="questionsContainer"></div>
+        <button class="success" style="width: 100%; margin-top: 10px;" onclick="submitTestAnswers()">Submit Test &amp; See Score</button>
+        <div id="testScoreBox"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD SECTION -->
+    <section id="tab-leaderboard" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Leaderboard (लीडरबोर्ड)</h2>
+          <select id="lbBatchFilter" style="width: auto;" onchange="renderLeaderboard()">
+            <option value="ALL">सभी बैच</option>
+            <option value="9AM">सुबह 9:00 AM (₹10)</option>
+            <option value="12PM">दोपहर 12:00 PM (₹30)</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Batch</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL SECTION -->
+    <section id="tab-admin" class="hidden">
+      <div class="card" id="adminLockCard">
+        <h2>Admin Panel Login</h2>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 12px;">
+          पेमेंट वेरिफाई करने और प्रश्न जोड़ने के लिए एडमिन PIN डालें (डिफ़ॉल्ट PIN: <strong>2027</strong>)।
+        </p>
+        <div class="form-group">
+          <label for="adminPinInput">Admin PIN</label>
+          <input type="password" id="adminPinInput" placeholder="PIN दर्ज करें (2027)" />
+        </div>
+        <button onclick="unlockAdmin()">Login to Admin</button>
+        <div id="adminLoginMsg"></div>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2>Payment Verification Queue</h2>
+            <button class="secondary" onclick="logoutAdmin()">Lock Admin</button>
+          </div>
+          <p style="color: var(--muted); font-size: 13px; margin-bottom: 10px;">
+            अपने UPI ऐप (<strong>9135382402@ibl</strong>) में पैसा आने की पुष्टि करने के बाद ही <strong>Approve</strong> दबाएं।
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Batch</th>
+                  <th>UTR</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminRegsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Add Test Question (प्रश्न जोड़ें)</h2>
+          <form onsubmit="handleAddQuestion(event)">
+            <div class="form-group">
+              <label for="qBatch">बैच</label>
+              <select id="qBatch">
+                <option value="9AM">सुबह 9:00 AM (₹10)</option>
+                <option value="12PM">दोपहर 12:00 PM (₹30)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="qText">प्रश्न</label>
+              <input type="text" id="qText" required placeholder="प्रश्न लिखें" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>विकल्प A</label>
+                <input type="text" id="qOpt0" required />
+              </div>
+              <div class="form-group">
+                <label>विकल्प B</label>
+                <input type="text" id="qOpt1" required />
+              </div>
+              <div class="form-group">
+                <label>विकल्प C</label>
+                <input type="text" id="qOpt2" required />
+              </div>
+              <div class="form-group">
+                <label>विकल्प D</label>
+                <input type="text" id="qOpt3" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="qCorrect">सही उत्तर</label>
+              <select id="qCorrect">
+                <option value="0">विकल्प A</option>
+                <option value="1">विकल्प B</option>
+                <option value="2">विकल्प C</option>
+                <option value="3">विकल्प D</option>
+              </select>
+            </div>
+            <button type="submit">Add Question</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      अभी सरकार (Abhi Sarkar) • प्रीतम सिंह • Telegram: <strong>@ABHI_SARKAR</strong> • UPI: <strong>9135382402@ibl</strong>
     </footer>
+  </div>
 
-    <!-- ========================================================= -->
-    <!-- JOIN NOW POPUP MODAL (HOSTS SHARED REGISTRATION FORM)     -->
-    <!-- ========================================================= -->
-    <div id="join-popup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-        <div class="glass-panel w-full max-w-lg rounded-3xl border border-indigo-500/45 p-4 sm:p-6 relative my-auto shadow-2xl">
-            <button type="button" onclick="closeJoinModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="text-lg font-extrabold text-white mb-3 pr-8">अभी सरकार — Join Now</h3>
-            <div id="join-modal-host"></div>
-        </div>
-    </div>
+  <script>
+    const ADMIN_PIN = "2027";
+    const UPI_ID = "9135382402@ibl";
+    const BLOCKED_UTRS = new Set([
+      "000000000000", "111111111111", "222222222222", "333333333333",
+      "444444444444", "555555555555", "666666666666", "777777777777",
+      "888888888888", "999999999999", "123456789012", "012345678901"
+    ]);
 
-    <!-- ========================================================= -->
-    <!-- SECRET ADMIN PANEL MODAL (PIN: 2027)                      -->
-    <!-- ========================================================= -->
-    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/90 backdrop-blur-md overflow-y-auto">
-        <div class="glass-panel w-full max-w-4xl rounded-3xl border border-amber-500/40 p-4 sm:p-6 relative my-auto shadow-2xl">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-white">Admin Panel (PIN: 2027)</h3>
-                        <p class="text-[11px] text-slate-400">UPI: <span class="font-mono text-amber-300">9135382402@ibl</span> • Creator: प्रीतम सिंह</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+    const STORAGE_KEYS = {
+      REGS: "abhi_sarkar_regs_v1",
+      LB: "abhi_sarkar_lb_v1",
+      QS: "abhi_sarkar_qs_v1"
+    };
 
-            <!-- PIN Entry -->
-            <div id="admin-pin-screen" class="max-w-sm mx-auto py-6 text-center space-y-4">
-                <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-2xl flex items-center justify-center mx-auto">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div>
-                    <h4 class="text-base font-extrabold text-white">Enter Admin PIN</h4>
-                    <p class="text-xs text-slate-400 mt-0.5">Verify UTRs in 9135382402@ibl &amp; manage batch questions</p>
-                </div>
-                <form onsubmit="verifyAdminPin(event)" class="space-y-3">
-                    <input type="password" id="admin-pin-field" required maxlength="8" inputmode="numeric" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-center text-white font-mono text-xl tracking-widest focus:outline-none focus:border-amber-400" />
-                    <p id="admin-pin-err" class="hidden text-xs text-rose-400 font-bold">Wrong PIN! Please enter 2027.</p>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
-                        Unlock Admin Panel
-                    </button>
-                </form>
-            </div>
-
-            <!-- Admin Workspace -->
-            <div id="admin-main-screen" class="hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" id="adm-tab-reg" onclick="switchAdminSub('reg')" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold cursor-pointer">
-                            Registrations &amp; UTRs
-                        </button>
-                        <button type="button" id="adm-tab-qs" onclick="switchAdminSub('qs')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold cursor-pointer">
-                            Batch Questions
-                        </button>
-                        <button type="button" id="adm-tab-fb" onclick="switchAdminSub('fb')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold cursor-pointer">
-                            Firebase Cloud Sync
-                        </button>
-                    </div>
-                    <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 text-xs font-bold cursor-pointer">
-                        Lock
-                    </button>
-                </div>
-
-                <!-- Sub 1: Registrations -->
-                <div id="adm-subview-reg" class="space-y-4">
-                    <div class="grid grid-cols-3 gap-2.5">
-                        <div class="bg-amber-950/50 border border-amber-500/30 rounded-2xl p-3 text-center">
-                            <span class="text-[11px] text-amber-300 block font-semibold">Pending</span>
-                            <span id="adm-cnt-pending" class="text-xl font-extrabold text-amber-400 font-display">0</span>
-                        </div>
-                        <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-2xl p-3 text-center">
-                            <span class="text-[11px] text-emerald-300 block font-semibold">Approved</span>
-                            <span id="adm-cnt-approved" class="text-xl font-extrabold text-emerald-400 font-display">0</span>
-                        </div>
-                        <div class="bg-rose-950/50 border border-rose-500/30 rounded-2xl p-3 text-center">
-                            <span class="text-[11px] text-rose-300 block font-semibold">Rejected</span>
-                            <span id="adm-cnt-rejected" class="text-xl font-extrabold text-rose-400 font-display">0</span>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
-                        <select id="adm-filter-status" onchange="renderAdminRegistrations()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
-                            <option value="ALL">All Status</option>
-                            <option value="PENDING">PENDING</option>
-                            <option value="APPROVED">APPROVED</option>
-                            <option value="REJECTED">REJECTED</option>
-                        </select>
-                        <select id="adm-filter-batch" onchange="renderAdminRegistrations()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
-                            <option value="ALL">All Batches</option>
-                            <option value="9AM">9:00 AM (₹10)</option>
-                            <option value="12PM">12:00 PM (₹30)</option>
-                        </select>
-                    </div>
-
-                    <div id="adm-reg-cards" class="space-y-3 max-h-[52vh] overflow-y-auto pr-1"></div>
-                </div>
-
-                <!-- Sub 2: Batch Questions Manager -->
-                <div id="adm-subview-qs" class="hidden space-y-4 max-h-[58vh] overflow-y-auto pr-1">
-                    <div class="flex items-center justify-between gap-2 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
-                        <span class="text-xs font-bold text-slate-300">Select Batch to Add/Edit Questions:</span>
-                        <select id="adm-q-batch-select" onchange="renderAdminQuestions()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-amber-300">
-                            <option value="9AM">Sunday 9:00 AM Batch (₹10)</option>
-                            <option value="12PM">Sunday 12:00 PM Batch (₹30)</option>
-                        </select>
-                    </div>
-
-                    <form id="adm-q-form" onsubmit="handleSaveBatchQuestion(event)" class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-3">
-                        <input type="hidden" id="adm-q-edit-idx" value="-1" />
-                        <div class="flex items-center justify-between">
-                            <h4 id="adm-q-form-title" class="text-sm font-extrabold text-white">Add New Question</h4>
-                            <button type="button" onclick="resetQuestionForm()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Form</button>
-                        </div>
-                        <input type="text" id="adm-q-text" required placeholder="Question prompt (Hindi / English)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs sm:text-sm" />
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input type="text" id="adm-q-opt0" required placeholder="Option A" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
-                            <input type="text" id="adm-q-opt1" required placeholder="Option B" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
-                            <input type="text" id="adm-q-opt2" required placeholder="Option C" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
-                            <input type="text" id="adm-q-opt3" required placeholder="Option D" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs text-slate-300 flex items-center gap-2">
-                                <span>Correct Option:</span>
-                                <select id="adm-q-correct" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs font-bold">
-                                    <option value="0">Option A</option>
-                                    <option value="1">Option B</option>
-                                    <option value="2">Option C</option>
-                                    <option value="3">Option D</option>
-                                </select>
-                            </label>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer">
-                                Save Question
-                            </button>
-                        </div>
-                    </form>
-
-                    <div id="adm-q-list" class="space-y-2"></div>
-                </div>
-
-                <!-- Sub 3: Firebase Firestore Optional Sync -->
-                <div id="adm-subview-fb" class="hidden space-y-4 max-h-[58vh] overflow-y-auto pr-1">
-                    <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-3">
-                        <h4 class="text-sm font-extrabold text-white">Optional Firebase Firestore Config</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Works out-of-the-box via resilient localStorage + cross-tab sync. Paste a Firebase Web Config JSON below to enable real-time multi-device Firestore sync.
-                        </p>
-                        <textarea id="fb-json-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-emerald-300 font-mono text-xs"></textarea>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="applyCustomFirebaseJson()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs cursor-pointer">
-                                Connect Firestore
-                            </button>
-                            <button type="button" onclick="clearCustomFirebaseJson()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">
-                                Use Local Storage Only
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MOBILE SETUP & APK GUIDE MODAL                            -->
-    <!-- ========================================================= -->
-    <div id="mobile-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-        <div class="glass-panel w-full max-w-xl rounded-3xl border border-emerald-500/40 p-5 sm:p-6 relative my-auto shadow-2xl space-y-4">
-            <button type="button" onclick="closeMobileGuideModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div>
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">MOBILE-ONLY GUIDE</span>
-                <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5 pr-8" data-i18n="guideModalTitle">
-                    मोबाइल से index.html सेव, फ्री होस्ट और APK बनाने की गाइड
-                </h3>
-            </div>
-
-            <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
-                <div class="bg-slate-900/95 rounded-2xl p-3.5 border border-slate-800">
-                    <h4 class="font-extrabold text-indigo-300 mb-1">1. मोबाइल में index.html कैसे सेव करें</h4>
-                    <p>कोड कॉपी करें और अपने फ़ोन में <strong>TrebEdit</strong> या <strong>Acode</strong> ऐप खोलकर नई फ़ाइल बनाएं, कोड पेस्ट करें और <code class="text-amber-300">index.html</code> नाम से सेव करें।</p>
-                </div>
-
-                <div class="bg-slate-900/95 rounded-2xl p-3.5 border border-slate-800">
-                    <h4 class="font-extrabold text-emerald-300 mb-1">2. इंटरनेट पर मुफ़्त लाइव (Free Hosting) कैसे करें</h4>
-                    <p>Chrome ब्राउज़र में <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) या <strong>GitHub Pages</strong> खोलें और अपनी <code class="text-amber-300">index.html</code> फ़ाइल अपलोड करें। तुरंत एक पब्लिक लिंक मिल जाएगा जिसे आप <code class="text-sky-300">@ABHI_SARKAR</code> पर शेयर कर सकते हैं।</p>
-                </div>
-
-                <div class="bg-slate-900/95 rounded-2xl p-3.5 border border-slate-800">
-                    <h4 class="font-extrabold text-amber-300 mb-1">3. वेबसाइट लिंक से Android APK कैसे बनाएं</h4>
-                    <p>Chrome में <strong>WebIntoApp.com</strong> या <strong>AppsGeyser</strong> खोलें, अपना लाइव वेबसाइट लिंक डालें, ऐप का नाम <strong>अभी सरकार</strong> लिखें और APK जनरेट करके डाउनलोड करें।</p>
-                </div>
-            </div>
-
-            <button type="button" onclick="closeMobileGuideModal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-                Got It / समझ गया
-            </button>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- SHARED REGISTRATION FORM TEMPLATE (USED IN TAB & MODAL)   -->
-    <!-- ========================================================= -->
-    <template id="registration-form-template">
-        <div class="space-y-4">
-            <form onsubmit="submitRegistrationForm(event)" class="reg-form-el space-y-3.5">
-                <!-- Batch Selection -->
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Select Batch / बैच चुनें *</label>
-                    <select name="batchCode" onchange="syncBatchPaymentBox(this)" class="reg-batch-select w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm font-bold focus:outline-none focus:border-indigo-500">
-                        <option value="9AM">Sunday 9:00 AM Batch — Entry ₹10 (1st ₹70, 2nd ₹50, 3rd ₹30)</option>
-                        <option value="12PM">Sunday 12:00 PM Batch — Entry ₹30 (1st ₹100, 2nd ₹80, 3rd ₹50)</option>
-                    </select>
-                </div>
-
-                <!-- UPI Payment Box (9135382402@ibl) -->
-                <div class="bg-slate-900/95 rounded-2xl p-3.5 border border-emerald-500/35 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Official UPI Payment</span>
-                        <span class="reg-fee-pill px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-extrabold text-sm font-display">₹10</span>
-                    </div>
-
-                    <div class="flex items-center gap-3 bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                        <div class="w-16 h-16 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
-                            <img class="reg-qr-img w-full h-full object-contain" src="" alt="UPI QR Code" onerror="this.src='https://placehold.co/160x160/ffffff/0f172a?text=UPI+QR'" />
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <span class="text-[10px] text-slate-400 block">UPI ID (प्रीतम सिंह):</span>
-                            <div class="flex items-center justify-between gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700 mt-0.5">
-                                <span class="text-xs sm:text-sm font-mono font-bold text-amber-300 truncate">9135382402@ibl</span>
-                                <button type="button" onclick="copyText('9135382402@ibl', 'UPI ID 9135382402@ibl copied!')" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold shrink-0 cursor-pointer">
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a class="reg-upi-link w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2" href="upi://pay?pa=9135382402@ibl&pn=Abhi%20Sarkar&am=10&cu=INR">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span class="reg-upi-btn-text">Pay ₹10 via UPI App</span>
-                    </a>
-                </div>
-
-                <!-- Student Details -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name / पूरा नाम *</label>
-                        <input type="text" name="fullName" required placeholder="Enter full name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number / मोबाइल *</label>
-                        <input type="tel" name="mobile" required maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Class / Stream *</label>
-                        <select name="stream" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-500">
-                            <option value="Class 10th">Class 10th</option>
-                            <option value="Class 12th Science">Class 12th Science</option>
-                            <option value="Class 12th Arts/Comm">Class 12th Arts / Commerce</option>
-                            <option value="Competitive / GK">Competitive / General GK</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-amber-300 mb-1">12-Digit UTR Number *</label>
-                        <input type="text" name="utr" required maxlength="12" inputmode="numeric" placeholder="Exact 12-digit UTR" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-amber-500/50 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
-                    </div>
-                </div>
-
-                <div class="reg-err-box hidden bg-rose-950/90 border border-rose-500 text-rose-200 text-xs font-bold px-3.5 py-2.5 rounded-xl"></div>
-
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Submit Registration (Status: PENDING)</span>
-                </button>
-            </form>
-
-            <!-- Pending Receipt Box (No Ticket ID or Password generated yet) -->
-            <div class="reg-pending-box hidden bg-amber-950/45 border border-amber-500/50 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-extrabold">
-                        ⏳ STATUS: PENDING
-                    </span>
-                    <button type="button" onclick="resetRegistrationView(this)" class="text-xs font-bold text-indigo-300 hover:underline cursor-pointer">
-                        New Registration
-                    </button>
-                </div>
-                <p class="text-xs sm:text-sm text-amber-100 leading-relaxed">
-                    आपका रजिस्ट्रेशन <strong>PENDING</strong> में सेव हो गया है। जब तक एडमिन <code>9135382402@ibl</code> में पेमेंट देखकर Approve नहीं करेंगे, तब तक कोई Ticket ID या Test Password जारी नहीं होगा।
-                </p>
-                <div class="reg-receipt-meta text-xs text-slate-300 pt-2 border-t border-slate-800 space-y-1"></div>
-                <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                    <a class="reg-tg-link flex-1 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs text-center transition" href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-telegram mr-1"></i>Send to @ABHI_SARKAR
-                    </a>
-                    <button type="button" onclick="closeJoinModal(); switchTab('pass');" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs transition cursor-pointer">
-                        Check Pass Tab →
-                    </button>
-                </div>
-            </div>
-        </div>
-    </template>
-
-    <script type="module">
-        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ============================================================
-        // CORE CONFIGURATION & CONSTANTS
-        // ============================================================
-        const OFFICIAL_UPI = '9135382402@ibl';
-        const ADMIN_PIN = '2027';
-        const DATA_STORAGE_KEY = 'abhi_sarkar_app_data_v2';
-        const FB_CONFIG_KEY = 'abhi_sarkar_fb_config_v2';
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'abhi-sarkar-sunday-test';
-
-        const BATCHES = {
-            '9AM': {
-                code: '9AM',
-                fee: 10,
-                maxSeats: 70,
-                label: 'Sunday 9:00 AM (₹10)',
-                prizes: '1st: ₹70 | 2nd: ₹50 | 3rd: ₹30'
-            },
-            '12PM': {
-                code: '12PM',
-                fee: 30,
-                maxSeats: 70,
-                label: 'Sunday 12:00 PM (₹30)',
-                prizes: '1st: ₹100 | 2nd: ₹80 | 3rd: ₹50'
-            }
-        };
-
-        const DEFAULT_BATCH_QUESTIONS = {
-            '9AM': [
-                {
-                    q: "1. भारत के राष्ट्रपति का संवैधानिक पद किस अनुच्छेद (Article) के अंतर्गत आता है?",
-                    options: ["अनुच्छेद 52", "अनुच्छेद 61", "अनुच्छेद 72", "अनुच्छेद 110"],
-                    correct: 0
-                },
-                {
-                    q: "2. 'अभी सरकार' के रविवार सुबह 9:00 बजे वाले टेस्ट का प्रथम पुरस्कार (1st Prize) कितना है?",
-                    options: ["₹50", "₹70", "₹100", "₹30"],
-                    correct: 1
-                },
-                {
-                    q: "3. जल का रासायनिक सूत्र (Chemical Formula) क्या है?",
-                    options: ["CO2", "H2O", "NaCl", "O2"],
-                    correct: 1
-                },
-                {
-                    q: "4. बिहार की राजधानी कहाँ स्थित है?",
-                    options: ["गया", "पटना", "भागलपुर", "मुज़फ़्फ़रपुर"],
-                    correct: 1
-                }
-            ],
-            '12PM': [
-                {
-                    q: "1. रविवार दोपहर 12:00 बजे वाले टेस्ट का प्रथम पुरस्कार (1st Prize) कितना है?",
-                    options: ["₹70", "₹80", "₹100", "₹50"],
-                    correct: 2
-                },
-                {
-                    q: "2. 'डिस्कवरी ऑफ इंडिया' (Discovery of India) पुस्तक किसने लिखी?",
-                    options: ["महात्मा गांधी", "जवाहरलाल नेहरू", "सुभाष चंद्र बोस", "सरदार पटेल"],
-                    correct: 1
-                },
-                {
-                    q: "3. पृथ्वी पर सबसे तेज़ चलने वाला स्थलीय जीव कौन-सा है?",
-                    options: ["बाघ", "चीता", "हिरण", "घोड़ा"],
-                    correct: 1
-                },
-                {
-                    q: "4. कंप्यूटर का मस्तिष्क (Brain of Computer) किसे कहा जाता है?",
-                    options: ["RAM", "CPU", "Monitor", "Keyboard"],
-                    correct: 1
-                }
-            ]
-        };
-
-        const TRANSLATIONS = {
-            hi: {
-                creatorPrefix: "निर्माता:",
-                mobileGuideBtn: "मोबाइल व APK गाइड",
-                tabContests: "Contests",
-                tabJoinNow: "Join Now",
-                tabCheckPass: "Check Pass",
-                tabLiveTest: "Live Test",
-                tabLeaderboard: "Leaderboard",
-                heroPill: "अभी सरकार • रविवार ऑनलाइन टेस्ट टूर्नामेंट (60–70 सीटें)",
-                heroHeadingA: "हर रविवार टेस्ट दें और",
-                heroHeadingB: "सीधा नकद पुरस्कार जीतें",
-                heroSubtext: "UPI 9135382402@ibl पर फीस भेजकर 12-अंक का UTR भरें। एडमिन (प्रीतम सिंह) द्वारा पेमेंट कन्फर्म करने के बाद ही Ticket ID और Test Password मिलेगा।",
-                countdownHeading: "अगले रविवार (9:00 AM) तक शेष समय",
-                lblDays: "दिन",
-                lblHours: "घंटे",
-                lblMins: "मिनट",
-                lblSecs: "सेकंड",
-                batch9Title: "रविवार सुबह 9:00 बजे बैच",
-                batch9Desc: "हर रविवार सुबह 9:00 AM • 60–70 सीटें • 1st: ₹70, 2nd: ₹50, 3rd: ₹30",
-                batch12Title: "रविवार दोपहर 12:00 बजे बैच",
-                batch12Desc: "हर रविवार दोपहर 12:00 PM • 60–70 सीटें • 1st: ₹100, 2nd: ₹80, 3rd: ₹50",
-                lblEntryFee: "एंट्री फीस",
-                lblSeats: "सीट क्षमता",
-                lblPrizes: "विनर प्राइस (Winner Prizes)",
-                lblSeatProgress: "सीट प्रगति (60–70 Seats)",
-                join9Btn: "Join Now — रविवार 9:00 AM (₹10)",
-                join12Btn: "Join Now — रविवार 12:00 PM (₹30)",
-                joinSectionTitle: "ज्वाइन नाउ — रजिस्ट्रेशन व पेमेंट",
-                openPopupBtn: "पॉपअप में खोलें",
-                antiFakeUtrNote: "सख्त नियम: UTR बिल्कुल 12 अंकों का होना चाहिए। 000000000000..999999999999, 123456789012 या डुप्लीकेट UTR स्वीकार नहीं होगा। सबमिट करने पर स्टेटस PENDING रहेगा—बिना एडमिन Approve के Ticket ID या Password नहीं मिलेगा।",
-                checkPassHeading: "अपना पास स्टेटस चेक करें (Check My Pass)",
-                checkPassSub: "अपना 10-अंक मोबाइल नंबर या 12-अंक UTR डालें। Approve होने के बाद ही Ticket ID और Test Password दिखेगा।",
-                btnCheckPass: "स्टेटस देखें",
-                liveTestHeading: "लाइव टेस्ट रूम व फ्री डेमो",
-                btnFreeSample: "फ्री सैंपल टेस्ट शुरू करें (4 Qs)",
-                liveTestDesc: "असली संडे बैच (9:00 AM या 12:00 PM) का टेस्ट खोलने के लिए बैच चुनें और Approved Ticket ID व Test Password दर्ज करें।",
-                lblSelectBatch: "बैच चुनें (Select Batch) *",
-                btnUnlockTest: "पास वेरिफाई करें व टेस्ट शुरू करें",
-                leaderboardHeading: "लाइव लीडरबोर्ड (Live Leaderboard)",
-                guideModalTitle: "मोबाइल से index.html सेव, फ्री होस्ट और APK बनाने की गाइड"
-            },
-            en: {
-                creatorPrefix: "Creator:",
-                mobileGuideBtn: "Mobile & APK Guide",
-                tabContests: "Contests",
-                tabJoinNow: "Join Now",
-                tabCheckPass: "Check Pass",
-                tabLiveTest: "Live Test",
-                tabLeaderboard: "Leaderboard",
-                heroPill: "Abhi Sarkar • Sunday Online Test Tournament (60–70 Seats)",
-                heroHeadingA: "Take Sunday Tests &",
-                heroHeadingB: "Win Instant Cash Prizes",
-                heroSubtext: "Pay entry fee to UPI 9135382402@ibl and submit exact 12-digit UTR. Ticket ID & Test Password are issued only after Admin (प्रीतम सिंह) approves payment.",
-                countdownHeading: "Countdown to Next Sunday (9:00 AM)",
-                lblDays: "Days",
-                lblHours: "Hours",
-                lblMins: "Mins",
-                lblSecs: "Secs",
-                batch9Title: "Sunday 9:00 AM Batch",
-                batch9Desc: "Every Sunday 9:00 AM • 60–70 Seats • 1st: ₹70, 2nd: ₹50, 3rd: ₹30",
-                batch12Title: "Sunday 12:00 PM Batch",
-                batch12Desc: "Every Sunday 12:00 PM • 60–70 Seats • 1st: ₹100, 2nd: ₹80, 3rd: ₹50",
-                lblEntryFee: "Entry Fee",
-                lblSeats: "Seat Capacity",
-                lblPrizes: "Winner Prizes",
-                lblSeatProgress: "Seat Progress (60–70 Seats)",
-                join9Btn: "Join Now — Sunday 9:00 AM (₹10)",
-                join12Btn: "Join Now — Sunday 12:00 PM (₹30)",
-                joinSectionTitle: "Join Now — Registration & Payment",
-                openPopupBtn: "Open Popup Modal",
-                antiFakeUtrNote: "Strict Rule: UTR must be 12 digits. All-same digits (000000000000..999999999999), 123456789012, or duplicate UTRs are blocked. Status starts as PENDING—no Ticket ID or Password until Admin approves.",
-                checkPassHeading: "Check My Pass Status",
-                checkPassSub: "Enter your 10-digit Mobile Number or 12-digit UTR. Ticket ID and Test Password appear only after Admin approval.",
-                btnCheckPass: "Check Status",
-                liveTestHeading: "Live Test Room & Free Demo",
-                btnFreeSample: "Start Free Sample Test (4 Qs)",
-                liveTestDesc: "Select your batch and enter your Approved Ticket ID and Test Password to enter the Sunday tournament test.",
-                lblSelectBatch: "Select Batch *",
-                btnUnlockTest: "Unlock & Start Tournament Test",
-                leaderboardHeading: "Live Leaderboard",
-                guideModalTitle: "Mobile Guide: Save index.html, Free Host & Build APK"
-            }
-        };
-
-        // ============================================================
-        // STATE & RESILIENT STORAGE + OPTIONAL FIRESTORE SYNC
-        // ============================================================
-        let lang = 'hi';
-        let activeBatch = '9AM';
-        let adminLoggedIn = false;
-        let lastLookupTerm = '';
-        let activeQuiz = null;
-        let quizClockInterval = null;
-
-        let appData = {
-            registrations: [],
-            leaderboard: [],
-            questions: {
-                '9AM': [...DEFAULT_BATCH_QUESTIONS['9AM']],
-                '12PM': [...DEFAULT_BATCH_QUESTIONS['12PM']]
-            }
-        };
-
-        let dbRef = null;
-        let currentUserRef = null;
-        let firestoreActive = false;
-        const bcChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('abhi_sarkar_v2_bc') : null;
-
-        function readStorage() {
-            try {
-                const raw = localStorage.getItem(DATA_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appData.registrations = Array.isArray(parsed.registrations) ? parsed.registrations : [];
-                    appData.leaderboard = Array.isArray(parsed.leaderboard) ? parsed.leaderboard : [];
-                    if (parsed.questions && Array.isArray(parsed.questions['9AM']) && Array.isArray(parsed.questions['12PM'])) {
-                        appData.questions = parsed.questions;
-                    }
-                }
-            } catch (err) {
-                console.warn('Storage read fallback:', err);
-            }
+    const DEFAULT_QUESTIONS = {
+      "9AM": [
+        {
+          q: "भारत की राजधानी क्या है?",
+          options: ["मुंबई", "नई दिल्ली", "पटना", "कोलकाता"],
+          ans: 1
+        },
+        {
+          q: "बिहार का राजकीय पशु कौन सा है?",
+          options: ["बाघ", "गौर (Bison)", "हाथी", "शेर"],
+          ans: 1
+        },
+        {
+          q: "15 × 4 का मान कितना होता है?",
+          options: ["45", "50", "60", "75"],
+          ans: 2
         }
-
-        function writeStorage() {
-            try {
-                localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(appData));
-                if (bcChannel) {
-                    bcChannel.postMessage({ type: 'SYNC_DATA', data: appData });
-                }
-            } catch (err) {
-                console.warn('Storage write warning:', err);
-            }
+      ],
+      "12PM": [
+        {
+          q: "प्रकाश संश्लेषण के लिए पौधों को किस गैस की आवश्यकता होती है?",
+          options: ["ऑक्सीजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन", "हीलियम"],
+          ans: 1
+        },
+        {
+          q: "संविधान सभा के प्रारूप समिति के अध्यक्ष कौन थे?",
+          options: ["डॉ. राजेंद्र प्रसाद", "डॉ. भीमराव आंबेडकर", "जवाहरलाल नेहरू", "सरदार पटेल"],
+          ans: 1
+        },
+        {
+          q: "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
+          options: ["मंगल", "बुध", "बृहस्पति", "शुक्र"],
+          ans: 2
         }
+      ]
+    };
 
-        function updateUI() {
-            renderSeatProgress();
-            renderLeaderboard();
-            if (adminLoggedIn) {
-                renderAdminRegistrations();
-                renderAdminQuestions();
-            }
-            if (lastLookupTerm) {
-                renderPassStatusList(lastLookupTerm);
-            }
+    let lang = "hi";
+    let currentTestSession = null;
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveData(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function ensureSeedData() {
+      if (!localStorage.getItem(STORAGE_KEYS.QS)) {
+        saveData(STORAGE_KEYS.QS, DEFAULT_QUESTIONS);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.LB)) {
+        saveData(STORAGE_KEYS.LB, [
+          { name: "राहुल कुमार", batch: "9AM", score: 3 },
+          { name: "अंकिता कुमारी", batch: "12PM", score: 3 }
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.REGS)) {
+        saveData(STORAGE_KEYS.REGS, []);
+      }
+    }
+
+    function toggleLang() {
+      lang = lang === "hi" ? "en" : "hi";
+      document.documentElement.lang = lang;
+      const brandTitle = document.querySelector('[data-i18n="brandTitle"]');
+      const creatorLabel = document.querySelector('[data-i18n="creatorLabel"]');
+      if (brandTitle) {
+        brandTitle.textContent = lang === "hi" ? "अभी सरकार" : "Abhi Sarkar";
+      }
+      if (creatorLabel) {
+        creatorLabel.textContent = lang === "hi" ? "निर्माता:" : "By:";
+      }
+    }
+
+    function switchTab(tabName) {
+      const tabs = ["contests", "join", "pass", "test", "leaderboard", "admin"];
+      tabs.forEach((t) => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      if (tabName === "leaderboard") renderLeaderboard();
+      if (tabName === "admin") renderAdminRegs();
+      updateSeatCounters();
+    }
+
+    function openJoinForBatch(batch) {
+      document.getElementById("batchSelect").value = batch;
+      updateBatchFeeUI();
+      switchTab("join");
+    }
+
+    function updateBatchFeeUI() {
+      const batch = document.getElementById("batchSelect").value;
+      const fee = batch === "12PM" ? 30 : 10;
+      document.getElementById("joinFeeBadge").textContent = `Fee: ₹${fee}`;
+      document.getElementById("upiAmountNote").textContent =
+        batch === "12PM"
+          ? "दोपहर 12:00 PM बैच के लिए ₹30 भेजें"
+          : "सुबह 9:00 AM बैच के लिए ₹10 भेजें";
+      document.getElementById("upiIntentLink").href =
+        `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Abhi\%20Sarkar&am=${fee}&cu=INR`;
+    }
+
+    function copyUpi() {
+      navigator.clipboard?.writeText(UPI_ID).catch(() => {});
+      alert("UPI ID कॉपी हो गई: " + UPI_ID);
+    }
+
+    function handleJoinSubmit(e) {
+      e.preventDefault();
+      const batch = document.getElementById("batchSelect").value;
+      const name = document.getElementById("studentName").value.trim();
+      const phone = document.getElementById("studentPhone").value.trim();
+      const utr = document.getElementById("studentUtr").value.trim();
+      const resultBox = document.getElementById("joinResultBox");
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        resultBox.innerHTML = `<div class="alert alert-err">कृपया सही 10-अंकों का मोबाइल नंबर डालें।</div>`;
+        return;
+      }
+
+      if (!/^[0-9]{12}$/.test(utr) || BLOCKED_UTRS.has(utr) || /^(\d)\1{11}$/.test(utr)) {
+        resultBox.innerHTML = `<div class="alert alert-err">अमान्य या फर्जी UTR नंबर स्वीकार नहीं किया जाएगा। कृपया असली 12-अंकों का UTR डालें।</div>`;
+        return;
+      }
+
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const duplicateUtr = regs.some((r) => r.utr === utr);
+      if (duplicateUtr) {
+        resultBox.innerHTML = `<div class="alert alert-err">यह UTR नंबर पहले ही दर्ज किया जा चुका है।</div>`;
+        return;
+      }
+
+      const fee = batch === "12PM" ? 30 : 10;
+      const newEntry = {
+        id: "REG-" + Math.floor(100000 + Math.random() * 900000),
+        batch,
+        fee,
+        name,
+        phone,
+        utr,
+        status: "PENDING",
+        ticketId: null,
+        testPassword: null,
+        createdAt: new Date().toISOString()
+      };
+
+      regs.unshift(newEntry);
+      saveData(STORAGE_KEYS.REGS, regs);
+      updateSeatCounters();
+
+      resultBox.innerHTML = `
+        <div class="alert alert-ok">
+          <strong>आवेदन दर्ज हो गया — स्टेटस: PENDING</strong><br/>
+          जब तक एडमिन (प्रीतम सिंह) आपके खाते (<strong>${UPI_ID}</strong>) में ₹${fee} प्राप्त होने की पुष्टि नहीं करेंगे, तब तक Ticket ID और Test Password जारी नहीं होगा।
+        </div>
+      `;
+      document.getElementById("joinForm").reset();
+      updateBatchFeeUI();
+    }
+
+    function lookupPass() {
+      const query = document.getElementById("lookupInput").value.trim();
+      const out = document.getElementById("lookupResult");
+      if (!query) {
+        out.innerHTML = `<div class="alert alert-err">कृपया मोबाइल नंबर या UTR डालें।</div>`;
+        return;
+      }
+
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const match = regs.find((r) => r.phone === query || r.utr === query);
+
+      if (!match) {
+        out.innerHTML = `<div class="alert alert-err">इस नंबर या UTR से कोई आवेदन नहीं मिला।</div>`;
+        return;
+      }
+
+      if (match.status === "APPROVED" && match.ticketId && match.testPassword) {
+        out.innerHTML = `
+          <div class="pass-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>APPROVED PASS</strong>
+              <span class="status-approved">APPROVED</span>
+            </div>
+            <p><strong>नाम:</strong> ${escapeHtml(match.name)} \vert{} <strong>बैच:</strong> ${match.batch === "12PM" ? "12:00 PM (₹30)" : "9:00 AM (₹10)"}</p>
+            <p style="margin-top:6px;"><strong>Ticket ID:</strong> <code>${escapeHtml(match.ticketId)}</code></p>
+            <p style="margin-top:4px;"><strong>Test Password:</strong> <code>${escapeHtml(match.testPassword)}</code></p>
+          </div>
+        `;
+      } else if (match.status === "REJECTED") {
+        out.innerHTML = `
+          <div class="pass-card">
+            <span class="status-rejected">REJECTED</span>
+            <p style="margin-top:8px;">आपका UTR पेमेंट वेरिफाई नहीं हो सका। सही पेमेंट करने के बाद संपर्क करें।</p>
+          </div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div class="pass-card">
+            <span class="status-pending">PENDING VERIFICATION</span>
+            <p style="margin-top:8px;">पेमेंट की जांच जारी है। एडमिन द्वारा Approve करने के बाद Ticket ID और Test Password यहाँ दिखेगा।</p>
+          </div>
+        `;
+      }
+    }
+
+    function unlockLiveTest() {
+      const ticket = document.getElementById("testTicketInput").value.trim();
+      const pass = document.getElementById("testPassInput").value.trim();
+      const msg = document.getElementById("testAuthMsg");
+
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const found = regs.find(
+        (r) =>
+          r.status === "APPROVED" &&
+          r.ticketId === ticket &&
+          r.testPassword === pass
+      );
+
+      if (!found) {
+        msg.innerHTML = `<div class="alert alert-err">गलत Ticket ID/Password या पेमेंट अभी Approve नहीं हुआ है।</div>`;
+        return;
+      }
+
+      msg.innerHTML = "";
+      beginTestSession({
+        mode: "LIVE",
+        name: found.name,
+        batch: found.batch
+      });
+    }
+
+    function startSampleTest() {
+      beginTestSession({
+        mode: "SAMPLE",
+        name: "Demo Student",
+        batch: "9AM"
+      });
+    }
+
+    function beginTestSession(sessionMeta) {
+      const qsBank = loadData(STORAGE_KEYS.QS, DEFAULT_QUESTIONS);
+      const questions = qsBank[sessionMeta.batch] || DEFAULT_QUESTIONS["9AM"];
+      currentTestSession = { ...sessionMeta, questions };
+
+      document.getElementById("testLoginCard").classList.add("hidden");
+      document.getElementById("activeTestCard").classList.remove("hidden");
+      document.getElementById("activeTestTitle").textContent =
+        sessionMeta.mode === "LIVE"
+          ? `Live Test (${sessionMeta.batch === "12PM" ? "12:00 PM" : "9:00 AM"}) — ${sessionMeta.name}`
+          : "Free Sample Practice Test";
+      document.getElementById("testModeBadge").textContent =
+        sessionMeta.mode === "LIVE" ? "LIVE EXAM" : "SAMPLE";
+      document.getElementById("testScoreBox").innerHTML = "";
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = questions
+        .map(
+          (item, idx) => `
+          <div class="card" style="background: var(--card-2); margin-bottom: 12px;">
+            <p style="font-weight: 700; margin-bottom: 8px;">Q${idx + 1}. ${escapeHtml(item.q)}</p>${item.options
+              .map(
+                (opt, oIdx) => `
+              <label class="q-option">
+                <input type="radio" name="q_${idx}" value="${oIdx}" />
+                ${escapeHtml(opt)}
+              </label>
+            `
+              )
+              .join("")}
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function submitTestAnswers() {
+      if (!currentTestSession) return;
+      let score = 0;
+      const total = currentTestSession.questions.length;
+
+      currentTestSession.questions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (selected && Number(selected.value) === Number(item.ans)) {
+          score++;
         }
+      });
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === DATA_STORAGE_KEY && !firestoreActive) {
-                readStorage();
-                updateUI();
-            }
+      document.getElementById("testScoreBox").innerHTML = `
+        <div class="alert alert-ok">
+          <strong>आपका स्कोर: ${score} /${total}</strong>
+        </div>
+      `;
+
+      if (currentTestSession.mode === "LIVE") {
+        const lb = loadData(STORAGE_KEYS.LB, []);
+        lb.push({
+          name: currentTestSession.name,
+          batch: currentTestSession.batch,
+          score
         });
-
-        if (bcChannel) {
-            bcChannel.onmessage = (ev) => {
-                if (ev.data && ev.data.type === 'SYNC_DATA' && !firestoreActive) {
-                    appData = ev.data.data;
-                    updateUI();
-                }
-            };
-        }
-
-        // ============================================================
-        // TOAST & COPY HELPERS
-        // ============================================================
-        window.showToast = function(message, tone = 'info') {
-            const box = document.getElementById('toast-box');
-            const icon = document.getElementById('toast-icon');
-            const msgEl = document.getElementById('toast-msg');
-            msgEl.textContent = message;
-
-            if (tone === 'success') {
-                icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg shrink-0';
-            } else if (tone === 'error') {
-                icon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-lg shrink-0';
-            } else {
-                icon.className = 'fa-solid fa-circle-info text-indigo-400 text-lg shrink-0';
-            }
-
-            box.classList.remove('hidden');
-            clearTimeout(window.__toastTimeout);
-            window.__toastTimeout = setTimeout(() => box.classList.add('hidden'), 3200);
-        };
-
-        window.copyText = function(text, feedback = 'Copied!') {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-            } catch (_) {}
-            document.body.removeChild(ta);
-            showToast(feedback, 'success');
-        };
-
-        // ============================================================
-        // LANGUAGE SWITCHER (DEFAULT HINDI -> ENGLISH)
-        // ============================================================
-        window.toggleLanguage = function() {
-            lang = lang === 'hi' ? 'en' : 'hi';
-            document.documentElement.lang = lang;
-            applyTranslations();
-            showToast(lang === 'hi' ? 'हिंदी भाषा सक्रिय' : 'English language active', 'info');
-        };
-
-        function applyTranslations() {
-            const dict = TRANSLATIONS[lang] || TRANSLATIONS.hi;
-            document.querySelectorAll('[data-i18n]').forEach((el) => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
-            });
-        }
-
-        // ============================================================
-        // TAB NAVIGATION
-        // ============================================================
-        window.switchTab = function(tabId) {
-            const tabs = ['contests', 'join', 'pass', 'test', 'leaderboard'];
-            tabs.forEach((t) => {
-                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabId);
-                const btn = document.getElementById(`tab-btn-${t}`);
-                btn.className = t === tabId
-                    ? 'py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-extrabold bg-indigo-600 text-white shadow transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer'
-                    : 'py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer';
-            });
-
-            if (tabId === 'join') {
-                mountRegistrationFormInto('join-form-host', activeBatch);
-            } else if (tabId === 'leaderboard') {
-                renderLeaderboard();
-            }
-        };
-
-        // ============================================================
-        // SEAT PROGRESS (60–70 SEATS)
-        // ============================================================
-        function renderSeatProgress() {
-            ['9AM', '12PM'].forEach((code) => {
-                const approvedCount = appData.registrations.filter(
-                    (r) => r.batchCode === code && r.status === 'APPROVED'
-                ).length;
-                const pct = Math.min(100, Math.round((approvedCount / 70) * 100));
-                const cntEl = document.getElementById(`seat-count-${code}`);
-                const barEl = document.getElementById(`seat-bar-${code}`);
-                if (cntEl) cntEl.textContent = `${approvedCount} / 70 Seats`;
-                if (barEl) barEl.style.width = `${pct}%`;
-            });
-        }
-
-        // ============================================================
-        // JOIN NOW REGISTRATION FORM & MODAL + STRICT 12-DIGIT UTR
-        // ============================================================
-        function mountRegistrationFormInto(targetContainerId, batchCode) {
-            const host = document.getElementById(targetContainerId);
-            const modalHost = document.getElementById('join-modal-host');
-
-            if (targetContainerId === 'join-form-host') {
-                modalHost.innerHTML = '';
-            } else {
-                host.innerHTML = '';
-            }
-
-            const tpl = document.getElementById('registration-form-template');
-            const clone = tpl.content.cloneNode(true);
-            host.appendChild(clone);
-
-            const selectEl = host.querySelector('.reg-batch-select');
-            selectEl.value = BATCHES[batchCode] ? batchCode : '9AM';
-            syncBatchPaymentBox(selectEl);
-        }
-
-        window.selectBatchAndOpenJoin = function(batchCode, stayOnTab) {
-            activeBatch = BATCHES[batchCode] ? batchCode : '9AM';
-            if (stayOnTab) {
-                switchTab('join');
-                return;
-            }
-            openJoinModal(activeBatch);
-        };
-
-        window.openJoinModal = function(batchCode = activeBatch) {
-            activeBatch = BATCHES[batchCode] ? batchCode : '9AM';
-            document.getElementById('join-form-host').innerHTML = '';
-            const modalHost = document.getElementById('join-modal-host');
-            modalHost.innerHTML = '';
-
-            const tpl = document.getElementById('registration-form-template');
-            modalHost.appendChild(tpl.content.cloneNode(true));
-
-            const selectEl = modalHost.querySelector('.reg-batch-select');
-            selectEl.value = activeBatch;
-            syncBatchPaymentBox(selectEl);
-
-            const modal = document.getElementById('join-popup-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeJoinModal = function() {
-            const modal = document.getElementById('join-popup-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.syncBatchPaymentBox = function(selectEl) {
-            const container = selectEl.closest('.space-y-4');
-            const code = BATCHES[selectEl.value] ? selectEl.value : '9AM';
-            activeBatch = code;
-            const cfg = BATCHES[code];
-
-            const upiUrl = `upi://pay?pa=${OFFICIAL_UPI}&pn=Abhi%20Sarkar&am=${cfg.fee}&cu=INR&tn=${encodeURIComponent('Abhi Sarkar ' + code)}`;
-            container.querySelector('.reg-fee-pill').textContent = `₹${cfg.fee}`;
-            container.querySelector('.reg-upi-btn-text').textContent = `Pay ₹${cfg.fee} via UPI App`;
-            const linkEl = container.querySelector('.reg-upi-link');
-            linkEl.href = upiUrl;
-            container.querySelector('.reg-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUrl)}`;
-        };
-
-        window.resetRegistrationView = function(btnEl) {
-            const wrapper = btnEl.closest('.space-y-4');
-            const form = wrapper.querySelector('.reg-form-el');
-            form.reset();
-            syncBatchPaymentBox(form.querySelector('.reg-batch-select'));
-            wrapper.querySelector('.reg-err-box').classList.add('hidden');
-            wrapper.querySelector('.reg-pending-box').classList.add('hidden');
-            form.classList.remove('hidden');
-        };
-
-        function validateUtrStrict(utr) {
-            if (!/^\d{12}$/.test(utr)) {
-                return 'UTR must be strictly 12 digits (UTR ठीक 12 अंकों का होना चाहिए)।';
-            }
-            // Reject 000000000000 through 999999999999
-            if (/^(\d)\1{11}$/.test(utr)) {
-                return 'Dummy UTR blocked: all 12 digits cannot be identical.';
-            }
-            // Reject obvious dummy sequences
-            const obviousFakes = [
-                '123456789012', '012345678901', '987654321098',
-                '123456123456', '112233445566', '121212121212'
-            ];
-            if (obviousFakes.includes(utr)) {
-                return 'Dummy UTR blocked: sequential/test pattern is not allowed.';
-            }
-            // Reject duplicate UTRs already in registrations
-            const exists = appData.registrations.some((r) => r.utr === utr);
-            if (exists) {
-                return 'Duplicate UTR blocked: this 12-digit UTR has already been submitted.';
-            }
-            return null;
-        }
-
-        window.submitRegistrationForm = async function(e) {
-            e.preventDefault();
-            const form = e.target;
-            const wrapper = form.closest('.space-y-4');
-            const errBox = wrapper.querySelector('.reg-err-box');
-            errBox.classList.add('hidden');
-
-            const batchCode = form.elements.batchCode.value;
-            const fullName = form.elements.fullName.value.trim();
-            const mobile = form.elements.mobile.value.trim();
-            const stream = form.elements.stream.value;
-            const utr = form.elements.utr.value.trim();
-
-            if (fullName.length < 2) {
-                errBox.textContent = 'Please enter your full name.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-            if (!/^[6-9]\d{9}$/.test(mobile)) {
-                errBox.textContent = 'Please enter a valid 10-digit mobile number.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            const utrErr = validateUtrStrict(utr);
-            if (utrErr) {
-                errBox.textContent = utrErr;
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            const cfg = BATCHES[batchCode];
-            const entry = {
-                id: `REG-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
-                fullName,
-                mobile,
-                stream,
-                utr,
-                batchCode: cfg.code,
-                fee: cfg.fee,
-                status: 'PENDING', // Never auto-generates ticketId or password
-                ticketId: null,
-                testPassword: null,
-                createdAt: new Date().toLocaleString('hi-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
-                createdAtMs: Date.now()
-            };
-
-            if (firestoreActive && dbRef && currentUserRef) {
-                try {
-                    await addDoc(collection(dbRef, 'artifacts', appId, 'public', 'data', 'registrations'), entry);
-                } catch (_) {
-                    appData.registrations.unshift(entry);
-                    writeStorage();
-                }
-            } else {
-                appData.registrations.unshift(entry);
-                writeStorage();
-            }
-
-            lastLookupTerm = mobile;
-            document.getElementById('pass-lookup-input').value = mobile;
-
-            wrapper.querySelector('.reg-receipt-meta').innerHTML = `
-                <p><span class="text-slate-400">Name:</span> <strong class="text-white">${fullName}</strong> (${stream})</p>
-                <p><span class="text-slate-400">Mobile:</span> <strong class="text-white">${mobile}</strong></p>
-                <p><span class="text-slate-400">Batch:</span> <strong class="text-indigo-300">${cfg.label}</strong></p>
-                <p><span class="text-slate-400">UTR:</span> <span class="font-mono text-amber-300 font-bold">${utr}</span></p>
-                <p><span class="text-slate-400">Ticket ID &amp; Password:</span> <span class="text-rose-300 font-semibold">Not issued until Admin approves</span></p>
-            `;
-
-            const tgText = encodeURIComponent(
-                `⏳ *अभी सरकार Payment Proof*\n• Name: ${fullName}\n• Mobile: ${mobile}\n• Batch: ${cfg.label}\n• UPI: ${OFFICIAL_UPI}\n• UTR: ${utr}`
-            );
-            wrapper.querySelector('.reg-tg-link').href = `https://t.me/ABHI_SARKAR?text=${tgText}`;
-
-            form.classList.add('hidden');
-            wrapper.querySelector('.reg-pending-box').classList.remove('hidden');
-            updateUI();
-            showToast('Submitted with status PENDING. Admin approval required.', 'info');
-        };
-
-        // ============================================================
-        // CHECK MY PASS TAB
-        // ============================================================
-        window.handlePassLookupSubmit = function(e) {
-            e.preventDefault();
-            const term = document.getElementById('pass-lookup-input').value.trim();
-            if (!term) return;
-            lastLookupTerm = term;
-            renderPassStatusList(term);
-        };
-
-        function renderPassStatusList(term) {
-            const box = document.getElementById('pass-lookup-results');
-            box.classList.remove('hidden');
-
-            const matches = appData.registrations.filter((r) => r.mobile === term || r.utr === term);
-            if (!matches.length) {
-                box.innerHTML = `
-                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4 text-center space-y-1">
-                        <p class="text-sm font-bold text-rose-400">No record found for "${term}".</p>
-                        <p class="text-xs text-slate-400">Check your Mobile Number or 12-digit UTR.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            box.innerHTML = matches.map((rec) => {
-                if (rec.status === 'PENDING') {
-                    return `
-                        <div class="bg-amber-950/45 border border-amber-500/50 rounded-2xl p-4 sm:p-5 space-y-2.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-extrabold">
-                                    ⏳ Payment Verification Pending
-                                </span>
-                                <span class="text-xs font-mono text-slate-400">UTR: ${rec.utr}</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-amber-100 leading-relaxed">
-                                Candidate: <strong class="text-white">${rec.fullName}</strong> • Batch: <strong class="text-indigo-300">${rec.batchCode} (₹${rec.fee})</strong><br/>
-                                Payment verification on <code class="text-amber-300">9135382402@ibl</code> is pending. Ticket ID and Password are hidden until approval.
-                            </p>
-                            <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-400 hover:underline">
-                                <i class="fa-brands fa-telegram"></i> Help: @ABHI_SARKAR
-                            </a>
-                        </div>
-                    `;
-                }
-
-                if (rec.status === 'REJECTED') {
-                    return `
-                        <div class="bg-rose-950/50 border border-rose-500/50 rounded-2xl p-4 sm:p-5 space-y-2">
-                            <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-extrabold">
-                                ❌ Payment Not Received / Rejected
-                            </span>
-                            <p class="text-xs sm:text-sm text-rose-200">
-                                Candidate: <strong>${rec.fullName}</strong> • UTR: <span class="font-mono">${rec.utr}</span> — Rejected by Admin.
-                            </p>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <div class="bg-gradient-to-br from-emerald-950/75 via-slate-900 to-indigo-950/60 border-2 border-emerald-500/60 rounded-3xl p-5 space-y-4 shadow-xl">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold">
-                                ✅ APPROVED — TEST PASS UNLOCKED
-                            </span>
-                            <span class="text-xs font-bold text-emerald-300">Batch: ${rec.batchCode} • ₹${rec.fee}</span>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-400">Student Name</p>
-                            <h4 class="text-lg font-extrabold text-white">${rec.fullName} <span class="text-xs font-normal text-slate-400">(${rec.stream} • ${rec.mobile})</span></h4>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-950/90 p-3 rounded-2xl border border-emerald-500/35 flex items-center justify-between">
-                                <div>
-                                    <span class="text-[11px] text-slate-400 block">Ticket ID</span>
-                                    <span class="text-base sm:text-lg font-mono font-extrabold text-amber-400">${rec.ticketId}</span>
-                                </div>
-                                <button type="button" onclick="copyText('${rec.ticketId}', 'Ticket ID copied!')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">Copy</button>
-                            </div>
-                            <div class="bg-slate-950/90 p-3 rounded-2xl border border-emerald-500/35 flex items-center justify-between">
-                                <div>
-                                    <span class="text-[11px] text-slate-400 block">Test Password</span>
-                                    <span class="text-base sm:text-lg font-mono font-extrabold text-emerald-400">${rec.testPassword}</span>
-                                </div>
-                                <button type="button" onclick="copyText('${rec.testPassword}', 'Password copied!')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">Copy</button>
-                            </div>
-                        </div>
-                        <button type="button" onclick="jumpToTestWithCredentials('${rec.batchCode}', '${rec.ticketId}', '${rec.testPassword}')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-play"></i>
-                            <span>Enter Live Test Room</span>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.jumpToTestWithCredentials = function(batchCode, ticketId, password) {
-            switchTab('test');
-            document.getElementById('test-batch-select').value = batchCode;
-            document.getElementById('test-ticket-input').value = ticketId;
-            document.getElementById('test-password-input').value = password;
-            handleUnlockTournamentTest({ preventDefault: () => {} });
-        };
-
-        // ============================================================
-        // LIVE TEST ROOM & FREE SAMPLE DEMO
-        // ============================================================
-        window.startFreeSampleTest = function() {
-            const sampleSet = appData.questions['9AM'].slice(0, 4);
-            activeQuiz = {
-                isDemo: true,
-                candidate: 'Free Sample Student',
-                batchCode: 'DEMO',
-                ticketId: 'FREE-DEMO',
-                questions: sampleSet,
-                qIdx: 0,
-                answers: new Array(sampleSet.length).fill(null),
-                duration: 120,
-                remaining: 120
-            };
-            launchQuizRunner();
-        };
-
-        window.handleUnlockTournamentTest = function(e) {
-            e.preventDefault();
-            const errEl = document.getElementById('test-gate-error');
-            errEl.classList.add('hidden');
-
-            const batchCode = document.getElementById('test-batch-select').value;
-            const ticketId = document.getElementById('test-ticket-input').value.trim().toUpperCase();
-            const password = document.getElementById('test-password-input').value.trim().toUpperCase();
-
-            const validReg = appData.registrations.find(
-                (r) =>
-                    r.status === 'APPROVED' &&
-                    r.batchCode === batchCode &&
-                    String(r.ticketId || '').toUpperCase() === ticketId &&
-                    String(r.testPassword || '').toUpperCase() === password
-            );
-
-            if (!validReg) {
-                errEl.textContent = 'Invalid credentials! Ensure your registration for this batch is APPROVED and Ticket ID + Password match.';
-                errEl.classList.remove('hidden');
-                return;
-            }
-
-            const qPool = appData.questions[batchCode] && appData.questions[batchCode].length
-                ? [...appData.questions[batchCode]]
-                : [...DEFAULT_BATCH_QUESTIONS[batchCode]];
-
-            activeQuiz = {
-                isDemo: false,
-                candidate: validReg.fullName,
-                batchCode,
-                ticketId: validReg.ticketId,
-                questions: qPool,
-                qIdx: 0,
-                answers: new Array(qPool.length).fill(null),
-                duration: 180,
-                remaining: 180
-            };
-            launchQuizRunner();
-        };
-
-        function launchQuizRunner() {
-            document.getElementById('test-gate-panel').classList.add('hidden');
-            document.getElementById('test-runner-panel').classList.remove('hidden');
-            document.getElementById('runner-q-box').classList.remove('hidden');
-            document.getElementById('runner-summary-box').classList.add('hidden');
-
-            document.getElementById('runner-badge').textContent = activeQuiz.isDemo
-                ? 'FREE SAMPLE TEST (DEMO)'
-                : `LIVE TOURNAMENT • ${activeQuiz.batchCode} • ${activeQuiz.ticketId}`;
-            document.getElementById('runner-candidate-title').textContent = activeQuiz.candidate;
-
-            renderQuizQuestion();
-            paintClock();
-
-            clearInterval(quizClockInterval);
-            quizClockInterval = setInterval(() => {
-                activeQuiz.remaining -= 1;
-                paintClock();
-                if (activeQuiz.remaining <= 0) {
-                    finishQuiz(true);
-                }
-            }, 1000);
-        }
-
-        function paintClock() {
-            const sec = Math.max(0, activeQuiz.remaining);
-            const mm = String(Math.floor(sec / 60)).padStart(2, '0');
-            const ss = String(sec % 60).padStart(2, '0');
-            document.getElementById('runner-clock').textContent = `${mm}:${ss}`;
-        }
-
-        function renderQuizQuestion() {
-            const item = activeQuiz.questions[activeQuiz.qIdx];
-            document.getElementById('runner-q-counter').textContent = `Question ${activeQuiz.qIdx + 1} / ${activeQuiz.questions.length}`;
-            document.getElementById('runner-q-prompt').textContent = item.q;
-
-            const optsWrap = document.getElementById('runner-q-options');
-            optsWrap.innerHTML = '';
-
-            item.options.forEach((opt, i) => {
-                const selected = activeQuiz.answers[activeQuiz.qIdx] === i;
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = `w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center justify-between cursor-pointer ${
-                    selected
-                        ? 'bg-emerald-500/20 border-emerald-400 text-white font-bold'
-                        : 'bg-slate-900/95 border-slate-800 text-slate-300 hover:border-slate-600'
-                }`;
-                b.innerHTML = `<span>${opt}</span>` + (selected ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : '');
-                b.onclick = () => {
-                    activeQuiz.answers[activeQuiz.qIdx] = i;
-                    renderQuizQuestion();
-                };
-                optsWrap.appendChild(b);
-            });
-
-            document.getElementById('runner-btn-prev').disabled = activeQuiz.qIdx === 0;
-            const nextBtn = document.getElementById('runner-btn-next');
-            nextBtn.innerHTML = activeQuiz.qIdx === activeQuiz.questions.length - 1
-                ? 'Submit Test <i class="fa-solid fa-check ml-1"></i>'
-                : 'Next <i class="fa-solid fa-arrow-right ml-1"></i>';
-        }
-
-        window.stepQuestion = function(delta) {
-            if (!activeQuiz) return;
-            const targetIdx = activeQuiz.qIdx + delta;
-            if (targetIdx >= 0 && targetIdx < activeQuiz.questions.length) {
-                activeQuiz.qIdx = targetIdx;
-                renderQuizQuestion();
-            } else if (delta > 0 && activeQuiz.qIdx === activeQuiz.questions.length - 1) {
-                finishQuiz(false);
-            }
-        };
-
-        async function finishQuiz(autoTimeUp) {
-            clearInterval(quizClockInterval);
-            let right = 0;
-            activeQuiz.questions.forEach((q, idx) => {
-                if (activeQuiz.answers[idx] === q.correct) right += 1;
-            });
-
-            const points = right * 4;
-            const totalPoints = activeQuiz.questions.length * 4;
-            const timeSpent = activeQuiz.duration - Math.max(0, activeQuiz.remaining);
-
-            document.getElementById('runner-q-box').classList.add('hidden');
-            document.getElementById('runner-summary-box').classList.remove('hidden');
-            document.getElementById('runner-summary-title').textContent = autoTimeUp ? 'Time Over — Auto Submitted' : 'Test Submitted!';
-            document.getElementById('runner-summary-score').textContent = `Score: ${points} / ${totalPoints} (${right} Correct)`;
-
-            if (!activeQuiz.isDemo) {
-                const record = {
-                    id: `LB-${Date.now()}`,
-                    candidate: activeQuiz.candidate,
-                    ticketId: activeQuiz.ticketId,
-                    batchCode: activeQuiz.batchCode,
-                    score: points,
-                    maxScore: totalPoints,
-                    timeSpent,
-                    createdAtMs: Date.now()
-                };
-
-                if (firestoreActive && dbRef && currentUserRef) {
-                    try {
-                        await addDoc(collection(dbRef, 'artifacts', appId, 'public', 'data', 'leaderboard'), record);
-                    } catch (_) {
-                        appData.leaderboard.push(record);
-                        writeStorage();
-                    }
-                } else {
-                    appData.leaderboard.push(record);
-                    writeStorage();
-                }
-
-                document.getElementById('runner-summary-sub').textContent = 'Score published to Live Leaderboard.';
-                updateUI();
-            } else {
-                document.getElementById('runner-summary-sub').textContent = 'Free sample test complete. Paid batch results feed the Live Leaderboard.';
-            }
-        }
-
-        window.closeTestRunner = function() {
-            clearInterval(quizClockInterval);
-            document.getElementById('test-runner-panel').classList.add('hidden');
-            document.getElementById('test-gate-panel').classList.remove('hidden');
-        };
-
-        // ============================================================
-        // LIVE LEADERBOARD RENDERER
-        // ============================================================
-        window.renderLeaderboard = function() {
-            const filterCode = document.getElementById('leaderboard-batch-filter').value;
-            const sorted = appData.leaderboard
-                .filter((row) => filterCode === 'ALL' || row.batchCode === filterCode)
-                .sort((a, b) => (b.score || 0) - (a.score || 0) || (a.timeSpent || 999) - (b.timeSpent || 999));
-
-            const wrap = document.getElementById('leaderboard-list');
-            if (!sorted.length) {
-                wrap.innerHTML = `
-                    <div class="text-center py-8 bg-slate-900/75 rounded-2xl border border-slate-800 space-y-1">
-                        <p class="text-sm font-bold text-slate-300">No leaderboard scores yet.</p>
-                        <p class="text-xs text-slate-400">Completed Sunday test scores will appear here ranked by score and speed.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            wrap.innerHTML = sorted.map((row, idx) => {
-                const rank = idx + 1;
-                let rankBadge = `<span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center">#${rank}</span>`;
-                let prizeTag = '';
-
-                if (rank === 1) {
-                    rankBadge = `<span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">1st</span>`;
-                    prizeTag = row.batchCode === '12PM' ? 'Prize: ₹100' : 'Prize: ₹70';
-                } else if (rank === 2) {
-                    rankBadge = `<span class="w-7 h-7 rounded-lg bg-slate-300 text-slate-950 font-extrabold text-xs flex items-center justify-center">2nd</span>`;
-                    prizeTag = row.batchCode === '12PM' ? 'Prize: ₹80' : 'Prize: ₹50';
-                } else if (rank === 3) {
-                    rankBadge = `<span class="w-7 h-7 rounded-lg bg-orange-600 text-white font-extrabold text-xs flex items-center justify-center">3rd</span>`;
-                    prizeTag = row.batchCode === '12PM' ? 'Prize: ₹50' : 'Prize: ₹30';
-                }
-
-                return `
-                    <div class="bg-slate-900/95 rounded-2xl p-3.5 border border-slate-800 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            ${rankBadge}
-                            <div class="min-w-0">
-                                <p class="font-extrabold text-white text-sm truncate">${row.candidate}</p>
-                                <p class="text-[11px] text-slate-400 font-mono">Batch: ${row.batchCode} • ${row.ticketId} • ${row.timeSpent}s</p>
-                            </div>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span class="block text-base font-extrabold text-emerald-400 font-display">${row.score}/${row.maxScore}</span>
-                            ${prizeTag ? `<span class="text-[11px] font-bold text-amber-400">${prizeTag}</span>` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        };
-
-        // ============================================================
-        // SECRET ADMIN PANEL (PIN: 2027)
-        // ============================================================
-        window.openAdminModal = function() {
-            const modal = document.getElementById('admin-panel-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            if (adminLoggedIn) {
-                document.getElementById('admin-pin-screen').classList.add('hidden');
-                document.getElementById('admin-main-screen').classList.remove('hidden');
-                renderAdminRegistrations();
-                renderAdminQuestions();
-            } else {
-                document.getElementById('admin-pin-screen').classList.remove('hidden');
-                document.getElementById('admin-main-screen').classList.add('hidden');
-                document.getElementById('admin-pin-field').value = '';
-                document.getElementById('admin-pin-err').classList.add('hidden');
-            }
-        };
-
-        window.closeAdminModal = function() {
-            const modal = document.getElementById('admin-panel-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.verifyAdminPin = function(e) {
-            e.preventDefault();
-            const entered = document.getElementById('admin-pin-field').value.trim();
-            if (entered === ADMIN_PIN) {
-                adminLoggedIn = true;
-                document.getElementById('admin-pin-screen').classList.add('hidden');
-                document.getElementById('admin-main-screen').classList.remove('hidden');
-                renderAdminRegistrations();
-                renderAdminQuestions();
-                populateFirebaseEditor();
-                showToast('Admin Panel unlocked!', 'success');
-            } else {
-                document.getElementById('admin-pin-err').classList.remove('hidden');
-            }
-        };
-
-        window.logoutAdmin = function() {
-            adminLoggedIn = false;
-            closeAdminModal();
-        };
-
-        window.switchAdminSub = function(subName) {
-            ['reg', 'qs', 'fb'].forEach((s) => {
-                document.getElementById(`adm-subview-${s}`).classList.toggle('hidden', s !== subName);
-                const btn = document.getElementById(`adm-tab-${s}`);
-                btn.className = s === subName
-                    ? 'px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold cursor-pointer'
-                    : 'px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold cursor-pointer';
-            });
-        };
-
-        function generateRandomCode(length = 6) {
-            const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let out = '';
-            for (let i = 0; i < length; i += 1) {
-                out += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-            }
-            return out;
-        }
-
-        window.approveRegistrationById = async function(regId) {
-            const rec = appData.registrations.find((r) => r.id === regId);
-            if (!rec) return;
-
-            const randDigits = Math.floor(1000 + Math.random() * 9000);
-            const ticketId = `AS-${rec.batchCode}-${randDigits}`;
-            const testPassword = generateRandomCode(6);
-
-            rec.status = 'APPROVED';
-            rec.ticketId = ticketId;
-            rec.testPassword = testPassword;
-
-            if (firestoreActive && dbRef && rec.__docId) {
-                try {
-                    await updateDoc(doc(dbRef, 'artifacts', appId, 'public', 'data', 'registrations', rec.__docId), {
-                        status: 'APPROVED',
-                        ticketId,
-                        testPassword
-                    });
-                } catch (_) {}
-            }
-            writeStorage();
-            updateUI();
-            showToast(`Approved ${rec.fullName} • Ticket: ${ticketId}`, 'success');
-        };
-
-        window.rejectRegistrationById = async function(regId) {
-            const rec = appData.registrations.find((r) => r.id === regId);
-            if (!rec) return;
-
-            rec.status = 'REJECTED';
-            rec.ticketId = null;
-            rec.testPassword = null;
-
-            if (firestoreActive && dbRef && rec.__docId) {
-                try {
-                    await updateDoc(doc(dbRef, 'artifacts', appId, 'public', 'data', 'registrations', rec.__docId), {
-                        status: 'REJECTED',
-                        ticketId: null,
-                        testPassword: null
-                    });
-                } catch (_) {}
-            }
-            writeStorage();
-            updateUI();
-            showToast(`Rejected ${rec.fullName}`, 'info');
-        };
-
-        window.renderAdminRegistrations = function() {
-            const pendingCount = appData.registrations.filter((r) => r.status === 'PENDING').length;
-            const approvedCount = appData.registrations.filter((r) => r.status === 'APPROVED').length;
-            const rejectedCount = appData.registrations.filter((r) => r.status === 'REJECTED').length;
-
-            document.getElementById('adm-cnt-pending').textContent = String(pendingCount);
-            document.getElementById('adm-cnt-approved').textContent = String(approvedCount);
-            document.getElementById('adm-cnt-rejected').textContent = String(rejectedCount);
-
-            const stFilter = document.getElementById('adm-filter-status').value;
-            const btFilter = document.getElementById('adm-filter-batch').value;
-
-            const filtered = appData.registrations.filter(
-                (r) => (stFilter === 'ALL' || r.status === stFilter) && (btFilter === 'ALL' || r.batchCode === btFilter)
-            );
-
-            const wrap = document.getElementById('adm-reg-cards');
-            if (!filtered.length) {
-                wrap.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-900/75 rounded-2xl border border-slate-800">No registrations found.</div>`;
-                return;
-            }
-
-            wrap.innerHTML = filtered.map((r) => {
-                let badge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold">⏳ PENDING</span>`;
-                if (r.status === 'APPROVED') {
-                    badge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">✅ APPROVED</span>`;
-                } else if (r.status === 'REJECTED') {
-                    badge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold">❌ REJECTED</span>`;
-                }
-
-                return `
-                    <div class="bg-slate-900/95 rounded-2xl p-4 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-extrabold text-white text-sm">${r.fullName}</span>
-                                <span class="text-xs text-slate-400">(${r.mobile} • ${r.stream})</span>
-                                ${badge}
-                            </div>
-                            <p class="text-xs text-slate-300">
-                                Batch: <strong class="text-indigo-300">${r.batchCode}</strong> • Fee: <strong class="text-emerald-400">₹${r.fee}</strong> • ${r.createdAt || ''}
-                            </p>
-                            <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                                <span class="text-xs text-slate-400">UTR:</span>
-                                <span class="font-mono font-extrabold text-amber-300 bg-slate-950 px-2.5 py-0.5 rounded border border-slate-700 text-xs">${r.utr}</span>
-                                <button type="button" onclick="copyText('${r.utr}', 'UTR copied!')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300 font-bold cursor-pointer">Copy UTR</button>
-                                ${r.ticketId ? `<span class="text-xs font-mono text-emerald-400 font-bold">Pass: ${r.ticketId} / ${r.testPassword}</span>` : ''}
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            ${r.status !== 'APPROVED' ? `
-                                <button type="button" onclick="approveRegistrationById('${r.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                                    Approve &amp; Issue Pass
-                                </button>
-                            ` : ''}
-                            ${r.status !== 'REJECTED' ? `
-                                <button type="button" onclick="rejectRegistrationById('${r.id}')" class="px-3 py-2 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 font-bold text-xs transition cursor-pointer">
-                                    Reject
-                                </button>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        };
-
-        // ============================================================
-        // BATCH QUESTIONS ADD / EDIT / DELETE
-        // ============================================================
-        window.resetQuestionForm = function() {
-            document.getElementById('adm-q-form').reset();
-            document.getElementById('adm-q-edit-idx').value = '-1';
-            document.getElementById('adm-q-form-title').textContent = 'Add New Question';
-        };
-
-        window.editBatchQuestion = function(idx) {
-            const bCode = document.getElementById('adm-q-batch-select').value;
-            const qObj = appData.questions[bCode][idx];
-            if (!qObj) return;
-
-            document.getElementById('adm-q-edit-idx').value = String(idx);
-            document.getElementById('adm-q-form-title').textContent = `Edit Question #${idx + 1}`;
-            document.getElementById('adm-q-text').value = qObj.q;
-            document.getElementById('adm-q-opt0').value = qObj.options[0] || '';
-            document.getElementById('adm-q-opt1').value = qObj.options[1] || '';
-            document.getElementById('adm-q-opt2').value = qObj.options[2] || '';
-            document.getElementById('adm-q-opt3').value = qObj.options[3] || '';
-            document.getElementById('adm-q-correct').value = String(qObj.correct);
-        };
-
-        window.deleteBatchQuestion = function(idx) {
-            const bCode = document.getElementById('adm-q-batch-select').value;
-            if (appData.questions[bCode].length <= 1) {
-                showToast('At least 1 question is required per batch.', 'error');
-                return;
-            }
-            appData.questions[bCode].splice(idx, 1);
-            writeStorage();
-            resetQuestionForm();
-            renderAdminQuestions();
-            showToast('Question deleted.', 'info');
-        };
-
-        window.handleSaveBatchQuestion = function(e) {
-            e.preventDefault();
-            const bCode = document.getElementById('adm-q-batch-select').value;
-            const editIdx = Number(document.getElementById('adm-q-edit-idx').value);
-            const newQ = {
-                q: document.getElementById('adm-q-text').value.trim(),
-                options: [
-                    document.getElementById('adm-q-opt0').value.trim(),
-                    document.getElementById('adm-q-opt1').value.trim(),
-                    document.getElementById('adm-q-opt2').value.trim(),
-                    document.getElementById('adm-q-opt3').value.trim()
-                ],
-                correct: Number(document.getElementById('adm-q-correct').value)
-            };
-
-            if (editIdx >= 0 && appData.questions[bCode][editIdx]) {
-                appData.questions[bCode][editIdx] = newQ;
-                showToast('Question updated!', 'success');
-            } else {
-                appData.questions[bCode].push(newQ);
-                showToast('Question added!', 'success');
-            }
-
-            writeStorage();
-            resetQuestionForm();
-            renderAdminQuestions();
-        };
-
-        window.renderAdminQuestions = function() {
-            const bCode = document.getElementById('adm-q-batch-select').value;
-            const list = appData.questions[bCode] || [];
-            const wrap = document.getElementById('adm-q-list');
-
-            wrap.innerHTML = list.map((item, idx) => `
-                <div class="bg-slate-900/95 rounded-xl p-3 border border-slate-800 flex items-start justify-between gap-2">
-                    <div class="text-xs space-y-1">
-                        <p class="font-bold text-white">${item.q}</p>
-                        <p class="text-emerald-400 font-semibold">Answer: ${item.options[item.correct]}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="editBatchQuestion(${idx})" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 text-xs font-bold cursor-pointer">
-                            Edit
-                        </button>
-                        <button type="button" onclick="deleteBatchQuestion(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300 text-xs font-bold cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        };
-
-        // ============================================================
-        // OPTIONAL FIREBASE FIRESTORE CONNECTION
-        // ============================================================
-        function getSavedFirebaseConfig() {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                try {
-                    return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-                } catch (_) {}
-            }
-            try {
-                const raw = localStorage.getItem(FB_CONFIG_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (_) {}
-            return null;
-        }
-
-        function populateFirebaseEditor() {
-            try {
-                document.getElementById('fb-json-input').value = localStorage.getItem(FB_CONFIG_KEY) || '';
-            } catch (_) {}
-        }
-
-        window.applyCustomFirebaseJson = async function() {
-            const raw = document.getElementById('fb-json-input').value.trim();
-            try {
-                const parsed = JSON.parse(raw);
-                localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
-                await initFirestore(parsed);
-                showToast('Connected to Firebase Firestore!', 'success');
-            } catch (_) {
-                showToast('Invalid JSON config.', 'error');
-            }
-        };
-
-        window.clearCustomFirebaseJson = function() {
-            localStorage.removeItem(FB_CONFIG_KEY);
-            document.getElementById('fb-json-input').value = '';
-            firestoreActive = false;
-            setSyncStatus('Local Sync', true);
-            showToast('Using localStorage + cross-tab sync.', 'info');
-        };
-
-        function setSyncStatus(label, ok) {
-            const badge = document.getElementById('sync-badge');
-            const dot = document.getElementById('sync-dot');
-            const lbl = document.getElementById('sync-label');
-            lbl.textContent = label;
-            if (ok) {
-                badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 shrink-0';
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-            } else {
-                badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1 shrink-0';
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-            }
-        }
-
-        async function initFirestore(cfg) {
-            if (!cfg || !cfg.apiKey || !cfg.projectId) return;
-            try {
-                const appInstance = getApps().length ? getApps()[0] : initializeApp(cfg);
-                const authInstance = getAuth(appInstance);
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(authInstance, __initial_auth_token);
-                } else {
-                    await signInAnonymously(authInstance);
-                }
-                currentUserRef = authInstance.currentUser;
-                dbRef = getFirestore(appInstance);
-                firestoreActive = true;
-                setSyncStatus('Cloud Live', true);
-
-                onSnapshot(collection(dbRef, 'artifacts', appId, 'public', 'data', 'registrations'), (snap) => {
-                    const rows = [];
-                    snap.forEach((d) => rows.push({ ...d.data(), __docId: d.id }));
-                    if (rows.length || appData.registrations.length === 0) {
-                        appData.registrations = rows.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                        updateUI();
-                    }
-                }, (err) => console.warn('Firestore registrations listener:', err));
-
-                onSnapshot(collection(dbRef, 'artifacts', appId, 'public', 'data', 'leaderboard'), (snap) => {
-                    const rows = [];
-                    snap.forEach((d) => rows.push(d.data()));
-                    if (rows.length || appData.leaderboard.length === 0) {
-                        appData.leaderboard = rows;
-                        renderLeaderboard();
-                    }
-                }, (err) => console.warn('Firestore leaderboard listener:', err));
-            } catch (err) {
-                console.warn('Firestore fallback to localStorage:', err);
-                firestoreActive = false;
-                setSyncStatus('Local Sync', true);
-            }
-        }
-
-        // ============================================================
-        // MOBILE SETUP & APK GUIDE MODAL
-        // ============================================================
-        window.openMobileGuideModal = function() {
-            const m = document.getElementById('mobile-guide-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        };
-
-        window.closeMobileGuideModal = function() {
-            const m = document.getElementById('mobile-guide-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        };
-
-        // ============================================================
-        // SUNDAY COUNTDOWN & INITIAL BOOT
-        // ============================================================
-        function updateCountdown() {
-            const now = new Date();
-            const target = new Date(now);
-            const daysAhead = (7 - now.getDay()) % 7;
-            target.setDate(now.getDate() + daysAhead);
-            target.setHours(9, 0, 0, 0);
-            if (target <= now) target.setDate(target.getDate() + 7);
-
-            const diff = Math.max(0, target - now);
-            document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-            document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-            document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-            document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-        }
-
-        readStorage();
-        applyTranslations();
-        updateUI();
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        const savedFb = getSavedFirebaseConfig();
-        if (savedFb) {
-            initFirestore(savedFb);
-        } else {
-            setSyncStatus('Local Sync', true);
-        }
-    </script>
+        saveData(STORAGE_KEYS.LB, lb);
+      }
+    }
+
+    function renderLeaderboard() {
+      const filter = document.getElementById("lbBatchFilter").value;
+      const lb = loadData(STORAGE_KEYS.LB, [])
+        .filter((row) => filter === "ALL" || row.batch === filter)
+        .sort((a, b) => b.score - a.score);
+
+      const tbody = document.getElementById("leaderboardBody");
+      if (!lb.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color: var(--muted);">अभी कोई स्कोर दर्ज नहीं है।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = lb
+        .map(
+          (row, i) => `
+          <tr>
+            <td>#${i + 1}</td>
+            <td>${escapeHtml(row.name)}</td>
+            <td>${row.batch === "12PM" ? "12:00 PM" : "9:00 AM"}</td>
+            <td><strong>${row.score}</strong></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      const msg = document.getElementById("adminLoginMsg");
+      if (pin !== ADMIN_PIN) {
+        msg.innerHTML = `<div class="alert alert-err">गलत Admin PIN।</div>`;
+        return;
+      }
+      msg.innerHTML = "";
+      document.getElementById("adminLockCard").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      renderAdminRegs();
+    }
+
+    function logoutAdmin() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminDashboard").classList.add("hidden");
+      document.getElementById("adminLockCard").classList.remove("hidden");
+    }
+
+    function renderAdminRegs() {
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const tbody = document.getElementById("adminRegsBody");
+
+      if (!regs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">अभी कोई रजिस्ट्रेशन नहीं आया है।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = regs
+        .map((r) => {
+          const badgeClass =
+            r.status === "APPROVED"
+              ? "status-approved"
+              : r.status === "REJECTED"
+              ? "status-rejected"
+              : "status-pending";
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(r.name)}</strong><br/>
+                <small style="color: var(--muted);">${escapeHtml(r.phone)}</small>
+              </td>
+              <td>${r.batch === "12PM" ? "12 PM (₹30)" : "9 AM (₹10)"}</td>
+              <td><code>${escapeHtml(r.utr)}</code></td>
+              <td><span class="${badgeClass}">${r.status}</span></td>
+              <td style="white-space: nowrap;">
+                <button class="success" style="padding: 6px 10px; font-size: 12px;" onclick="approveReg('${r.id}')">Approve</button>
+                <button class="danger" style="padding: 6px 10px; font-size: 12px;" onclick="rejectReg('${r.id}')">Reject</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function approveReg(regId) {
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const idx = regs.findIndex((r) => r.id === regId);
+      if (idx === -1) return;
+
+      regs[idx].status = "APPROVED";
+      if (!regs[idx].ticketId) {
+        const prefix = regs[idx].batch === "12PM" ? "AS-12PM-" : "AS-9AM-";
+        regs[idx].ticketId = prefix + Math.floor(1000 + Math.random() * 9000);
+      }
+      if (!regs[idx].testPassword) {
+        regs[idx].testPassword = String(Math.floor(100000 + Math.random() * 900000));
+      }
+
+      saveData(STORAGE_KEYS.REGS, regs);
+      renderAdminRegs();
+    }
+
+    function rejectReg(regId) {
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const idx = regs.findIndex((r) => r.id === regId);
+      if (idx === -1) return;
+
+      regs[idx].status = "REJECTED";
+      regs[idx].ticketId = null;
+      regs[idx].testPassword = null;
+
+      saveData(STORAGE_KEYS.REGS, regs);
+      renderAdminRegs();
+    }
+
+    function handleAddQuestion(e) {
+      e.preventDefault();
+      const batch = document.getElementById("qBatch").value;
+      const q = document.getElementById("qText").value.trim();
+      const options = [
+        document.getElementById("qOpt0").value.trim(),
+        document.getElementById("qOpt1").value.trim(),
+        document.getElementById("qOpt2").value.trim(),
+        document.getElementById("qOpt3").value.trim()
+      ];
+      const ans = Number(document.getElementById("qCorrect").value);
+
+      const qsBank = loadData(STORAGE_KEYS.QS, DEFAULT_QUESTIONS);
+      if (!qsBank[batch]) qsBank[batch] = [];
+      qsBank[batch].push({ q, options, ans });
+      saveData(STORAGE_KEYS.QS, qsBank);
+
+      e.target.reset();
+      alert("प्रश्न सफलतापूर्वक जोड़ दिया गया है।");
+    }
+
+    function updateSeatCounters() {
+      const regs = loadData(STORAGE_KEYS.REGS, []);
+      const count9 = regs.filter((r) => r.batch === "9AM" && r.status !== "REJECTED").length;
+      const count12 = regs.filter((r) => r.batch === "12PM" && r.status !== "REJECTED").length;
+
+      const pct9 = Math.min(100, Math.round(((20 + count9) / 70) * 100));
+      const pct12 = Math.min(100, Math.round(((15 + count12) / 70) * 100));
+
+      document.getElementById("bar-9am").style.width = pct9 + "%";
+      document.getElementById("bar-12pm").style.width = pct12 + "%";
+      document.getElementById("seats-text-9am").textContent = `सीट सीमा: 60–70 • दर्ज आवेदन: ${count9}`; document.getElementById("seats-text-12pm").textContent = `सीट सीमा: 60–70 • दर्ज आवेदन: ${count12}`;
+    }
+
+    function updateSundayCountdown() {
+      const now = new Date();
+      const nextSunday = new Date(now);
+      const daysUntilSunday = (7 - now.getDay()) % 7;
+      nextSunday.setDate(now.getDate() + daysUntilSunday);
+      nextSunday.setHours(9, 0, 0, 0);
+
+      if (nextSunday <= now) {
+        nextSunday.setDate(nextSunday.getDate() + 7);
+      }
+
+      const diff = Math.max(0, nextSunday - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    ensureSeedData();
+    updateBatchFeeUI();
+    updateSeatCounters();
+    updateSundayCountdown();
+    setInterval(updateSundayCountdown, 1000);
+  </script>
 </body>
 </html>
-```
