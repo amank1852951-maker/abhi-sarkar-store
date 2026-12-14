@@ -4,10 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#7c3aed" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="अभी सरकार" />
+  <link rel="apple-touch-icon" href="IMG_20261213_064831_116.jpg" />
   <title>अभी सरकार — 10th & 12th Live Test Hub | प्रीतम सिंह</title>
   <style>
     :root {
       --bg: #05030d;
+      --bg-2: #0c081c;
       --card: rgba(20, 14, 42, 0.94);
       --card-inner: rgba(10, 7, 24, 0.98);
       --border: rgba(168, 85, 247, 0.42);
@@ -24,33 +29,54 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.35) 0%, transparent 55%),
-        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.36) 0%, transparent 55%),
+        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.15) 0%, transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 50px;
+      overflow-x: hidden;
     }
 
     .sticky-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(8, 5, 18, 0.94);
+      background: rgba(8, 5, 18, 0.95);
       backdrop-filter: blur(14px);
       border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: #0b0719;
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 900;
       color: var(--gold);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
@@ -59,13 +85,32 @@
       font-weight: 700;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .install-chip {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #160d02;
+      border: none;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .tg-pill {
       text-decoration: none;
       background: linear-gradient(90deg, #2563eb, #06b6d4);
       color: #fff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -86,6 +131,17 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
 
+    .hero-photo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      margin: 0 auto 10px;
+      display: block;
+      background: #0b0719;
+    }
+
     .hero-card h1 {
       font-size: 21px;
       font-weight: 900;
@@ -96,7 +152,7 @@
     .hero-card p {
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .days-row {
@@ -191,7 +247,8 @@
     .slot-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .price-pill {
@@ -199,21 +256,20 @@
       color: #160d02;
       font-size: 15px;
       font-weight: 900;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 10px;
     }
 
     .toggle-btn {
-      background: rgba(168, 85, 247, 0.2);
+      background: rgba(168, 85, 247, 0.22);
       border: 1px solid rgba(168, 85, 247, 0.6);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 10px;
     }
 
-    /* ठीक उसी स्लॉट के अंदर खुलने वाला Inline Scanner Drawer */
     .inline-scanner-drawer {
       background: var(--card-inner);
       border-top: 1.5px dashed rgba(251, 191, 36, 0.45);
@@ -327,6 +383,7 @@
       font-size: 13.5px;
       line-height: 1.7;
       color: #fff;
+      white-space: pre-wrap;
     }
 
     .error-msg {
@@ -335,6 +392,35 @@
       color: #fda4af;
       font-weight: 700;
     }
+
+    .info-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1236;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .hidden { display: none !important; }
 
     footer {
       text-align: center;
@@ -346,17 +432,24 @@
 </head>
 <body>
   <header class="sticky-header">
-    <div>
-      <div class="brand-title">👑 अभी सरकार — LIVE TEST HUB</div>
-      <div class="brand-sub">प्रीतम सिंह • Class 10th & 12th Live Test</div>
+    <div class="header-left">
+      <img src="IMG_20261213_064831_116.jpg" alt="" class="header-avatar" onerror="this.style.display='none';" />
+      <div>
+        <div class="brand-title">👑 अभी सरकार — LIVE TEST HUB</div>
+        <div class="brand-sub">प्रीतम सिंह • Class 10th &amp; 12th Test</div>
+      </div>
     </div>
-    <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener" class="tg-pill">✈️ @ABHI_SARKAR</a>
+    <div class="header-actions">
+      <button type="button" class="install-chip" onclick="installAppGuide()">📲 App</button>
+      <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener" class="tg-pill">✈️ @ABHI_SARKAR</a>
+    </div>
   </header>
 
   <main class="container">
     <section class="hero-card">
-      <h1>10th & 12th लाइव टेस्ट क्लास</h1>
-      <p>अपनी क्लास और टाइम चुनें — <b>जिस टाइम पर क्लिक करेंगे, पेमेंट स्कैनर ठीक वहीं खुल जाएगा!</b> पेमेंट के बाद तुरंत Room ID और Password मिलेगा।</p>
+      <img src="IMG_20261213_064831_116.jpg" alt="" class="hero-photo" onerror="this.style.display='none';" />
+      <h1>10th &amp; 12th लाइव टेस्ट क्लास</h1>
+      <p>अपनी क्लास और टाइम चुनें — <b>जिस टाइम पर क्लिक करेंगे, पेमेंट स्कैनर ठीक वहीं खुल जाएगा!</b> पेमेंट और 12-अंकों का UTR डालते ही तुरंत Room ID और Password मिलेगा।</p>
       <div class="days-row">
         <span class="day-badge">📅 Sunday (रविवार)</span>
         <span class="day-badge">📅 Wednesday (बुधवार)</span>
@@ -371,10 +464,19 @@
 
     <div id="slotsContainer" class="slots-list"></div>
 
+    <div class="info-box">
+      <div style="font-weight:900;color:var(--gold);margin-bottom:4px;">📌 टेस्ट क्लास के नियम:</div>
+      <div>• लाइव टेस्ट हफ्ते में केवल <b>3 दिन (Sunday, Wednesday, Friday)</b> चलेंगे।</div>
+      <div>• टाइम और फीस: <b>9:00 AM (₹10)</b>, <b>12:00 PM (₹15)</b>, <b>6:00 PM (₹20)</b>, <b>9:00 PM (₹5)</b>।</div>
+      <div>• किसी भी मदद के लिए Telegram <b>@ABHI_SARKAR</b> पर संपर्क करें।</div>
+    </div>
+
     <footer>
       © 2026 अभी सरकार • प्रीतम सिंह • Support: @ABHI_SARKAR
     </footer>
   </main>
+
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     const UPI_ID = "9135382402@ibl";
@@ -390,6 +492,33 @@
 
     let selectedClass = "10th";
     let openSlotId = null;
+    let deferredInstall = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+
+    async function installAppGuide() {
+      if (deferredInstall) {
+        try {
+          deferredInstall.prompt();
+          await deferredInstall.userChoice;
+          deferredInstall = null;
+          return;
+        } catch (e) {}
+      }
+      showToast("Chrome के ⋮ मेनू से 'Add to Home screen' चुनकर ऐप जोड़ें।");
+    }
 
     function getSavedPasses() {
       try {
@@ -430,8 +559,9 @@
 
     function copyText(text, btnEl) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text);
+        navigator.clipboard.writeText(text).catch(() => {});
       }
+      showToast("कॉपी हो गया!");
       if (btnEl) {
         const old = btnEl.textContent;
         btnEl.textContent = "✅ कॉपी हो गया!";
@@ -474,6 +604,7 @@
         price: slot.price
       });
 
+      showToast("✅ Room ID और Password तैयार है!");
       renderSlots();
     }
 
@@ -523,7 +654,7 @@
 
               <div style="margin-top:12px;">
                 <button type="button" class="btn btn-pay" style="width:100%;" onclick="unlockSlotRoom('${slot.id}')">
-                  🔓 Verify पेमेंट → Room ID & Password पाएं
+                  🔓 Verify पेमेंट → Room ID &amp; Password पाएं
                 </button>
               </div>
 
@@ -536,7 +667,7 @@ Student   : ${unlocked.studentName}
 Room ID   : ${unlocked.roomId}
 Password  : ${unlocked.roomPass}</div>
                   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn btn-copy" onclick="copyText(document.getElementById('cred_${slot.id}').innerText, this)">📋 Room ID & Password कॉपी करें</button>
+                    <button type="button" class="btn btn-copy" onclick="copyText(document.getElementById('cred_${slot.id}').innerText, this)">📋 Room ID &amp; Password कॉपी करें</button>
                     <a href="https://t.me/ABHI_SARKAR" target="_blank" rel="noopener" class="btn btn-upi">✈️ Telegram पर जुड़ें</a>
                   </div>
                 </div>
